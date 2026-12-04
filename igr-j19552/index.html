@@ -14,6 +14,71 @@ html.embed .wrap{padding-block:12px;gap:0}
 html.embed #model .sechead .note{display:none}
 html.embed .stage.pip{position:relative!important;right:auto;bottom:auto;width:auto;aspect-ratio:1/1.02;box-shadow:none}
 </style>
+<script>
+/* ?embed=1: homepage look (light theme, homepage fonts and accent); ?lang=en: English text for the 3D model section */
+(function(){
+  var q=location.search, H=document.documentElement;
+  if(/[?&]embed\b/.test(q)){ H.setAttribute('data-theme','light');
+    document.addEventListener('DOMContentLoaded',function(){ var k=document.getElementById('key3d'); if(k) k.open=false; });
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,560&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap'; document.head.appendChild(l); }
+  if(!/[?&]lang=en\b/.test(q)) return;
+  H.lang='en';
+  var RX=[[/([\d.]+) GHz 处的 α/g,'α at $1 GHz'],[/([\d.]+) GHz 的锥/g,'$1 GHz cone']];
+  var R=[
+['粗棕线是与吸积流相连的偶极场线；从吸积流接入点到磁极的那一段携带吸积气体。电子回旋脉泽在这条线上的共振层发射，所以频率越高，来源越靠近白矮星。每个源向一个与场线近似垂直的薄锥内辐射（半张角 84°）。视线刚好在锥面之外时，我们看到右旋辐射（橙色）；视线穿过与磁场垂直的平面后，辐射变为左旋（蓝色）；视线进入锥内则没有辐射。在这个模型中，锥每圈扫过地球两次；第二次在 16:15 UT 附近，正是数据中没有出现的那次爆发。半透明的棕色面是吸积帘：源若贴在它朝轨道前进方向的一面，第二次扫过时视线正好穿过吸积帘，辐射被挡住；主爆发时视线不碰它（「吸积帘」按钮可以开关）。时间轴是 2025 年 3 月 25 日 88 分钟的 VLA 跟踪观测。','The thick brown line is the dipole field line connected to the accretion stream; the part from the threading point to the magnetic pole carries the accreting gas. The electron-cyclotron maser emits at the resonant layer on this line, so higher frequencies come from closer to the white dwarf. Each source radiates into a thin cone nearly perpendicular to the field line (half-opening angle 84°). Just outside the cone wall we see right-handed emission (orange); after the line of sight crosses the plane perpendicular to the field it turns left-handed (blue); inside the cone there is no emission. In this model the cone sweeps past Earth twice per rotation; the second pass, near 16:15 UT, is the burst missing from the data. The translucent brown sheet is the accretion curtain: a source just off its leading face is hidden behind it during the second pass, but not during the main burst (toggle with the Curtain button). The time axis is the 88 min VLA track of 2025 March 25.'],
+['IGR J19552+0044 的 3D 模型：白矮星、场线、各频率的发射点、发射锥和指向地球的方向','3D model of IGR J19552+0044: white dwarf, field line, emitting points, emission cones and the direction to Earth'],
+['2–4 GHz 平均，每点 10 秒；点击图面可跳到对应时刻；往下翻时 3D 模型会缩到右下角小窗','2–4 GHz average, 10 s per point; click the chart to jump to that moment'],
+['每个频率一条线；只有 α 在 84°（锥面）到约 110° 之间时才能看到辐射','One line per frequency; emission is seen only while α lies between 84° (the cone wall) and about 110°'],
+['半透明棕面：吸积帘（沿吸积流接住气体的磁力线）','Translucent brown sheet: accretion curtain (field lines that pick up the stream)'],
+['3 GHz 光变曲线：数据（点）与模型（线）','3 GHz light curve: data (points) and model (lines)'],
+['数据每圈只有一次爆发，模型预言有两次','The data show one burst per rotation; the model predicts two'],
+['1 · 与数据联动的 3D 模型','1 · 3D model linked to the data'],
+['发射源和共振曲线：0.9 · 2–4 · 10 GHz','Emitting points and resonance curves: 0.9 · 2–4 · 10 GHz'],
+['黑色小圈：视线进入吸积帘处','Black ring: where the line of sight enters the curtain'],
+['灰色点线：被吸积帘挡住的模型','Grey dotted: model hidden by the curtain'],
+['移动的点：射向地球的信号','Moving dots: signal travelling to Earth'],
+['视线穿过吸积帘：被挡住','Line of sight crosses the curtain: blocked'],
+['视线穿过吸积帘','Line of sight crosses the curtain'],
+['视线与场线的夹角 α','Angle α between the line of sight and the field line'],
+['经过吸积流接入点的场线','Field line through the threading point'],
+['圆环：所选频率的锥面','Ring: cone at the selected frequency'],
+['白矮星（放大 ×4 绘制）','White dwarf (drawn ×4)'],['白矮星（×4）','White dwarf (×4)'],
+['伴星，充满其洛希瓣','Donor star filling its Roche lobe'],
+['轨道面内的洛希瓣','Roche lobes in the orbital plane'],
+['磁轴 · 灰线：自转轴','Magnetic axis · grey line: spin axis'],
+['模型 I（实线）和 V（虚线）','Model I (solid) and V (dashed)'],
+['束流：左旋 · 右旋','Beam: left- · right-handed'],
+['在束流之外：无辐射','Outside the beam: no emission'],['在锥内：无辐射','Inside the cone: no emission'],
+['垂直于 B，90°','perpendicular to B, 90°'],['锥面 84°','cone wall 84°'],
+['上一次爆发的结尾','End of the previous burst'],['预言的第二次爆发','Predicted second burst'],['主爆发','Main burst'],
+['绘制发射锥的频率','Frequency of the drawn cone'],['观测中的时间','Time in the observation'],
+['播放或暂停','Play or pause'],['播放速度','Playback speed'],['关闭小窗','Close mini view'],['回到 3D 模型','Back to the 3D model'],
+['吸积流和漏斗','Accretion stream and funnel'],['吸积流接入点','Threading point'],['吸积流','Accretion stream'],['吸积帘','Curtain'],
+['指向地球的方向','Direction to Earth'],['指向地球','To Earth'],['拖动可旋转','Drag to rotate'],
+['自转相位','Spin phase'],['拍相位','Beat phase'],['自转轴','Spin axis'],['磁轴','Magnetic axis'],
+['图例','Legend'],['标签','Labels'],['放大','Zoom in'],['缩小','Zoom out'],['暂停','Pause'],['播放','Play'],['伴星','Donor'],
+['被挡','blocked'],['左旋','left-handed'],['右旋','right-handed'],
+['（',' ('],['）',')'],['，',', '],['：',': '],['；','; ']];
+  var CJK=/[㐀-鿿（-？]/;
+  function tr(s){ if(!CJK.test(s)) return s; for(var i=0;i<RX.length;i++) s=s.replace(RX[i][0],RX[i][1]); for(var j=0;j<R.length;j++) s=s.split(R[j][0]).join(R[j][1]); return s; }
+  function fix(n){ if(n.nodeType===3){ var t=tr(n.nodeValue); if(t!==n.nodeValue) n.nodeValue=t; return; }
+    if(n.nodeType!==1) return; ['aria-label','title'].forEach(function(a){ var v=n.getAttribute(a); if(v&&CJK.test(v)) n.setAttribute(a,tr(v)); });
+    var w=document.createTreeWalker(n,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT), c; while(c=w.nextNode()){ if(c.nodeType===3){ var u=tr(c.nodeValue); if(u!==c.nodeValue) c.nodeValue=u; } else ['aria-label','title'].forEach(function(a){ var v=c.getAttribute(a); if(v&&CJK.test(v)) c.setAttribute(a,tr(v)); }); } }
+  var obs=new MutationObserver(function(ms){ obs.disconnect(); ms.forEach(function(m){ if(m.type==='characterData') fix(m.target); else m.addedNodes.forEach(fix); }); start(); });
+  function start(){ obs.observe(document.body,{subtree:true,childList:true,characterData:true}); }
+  document.addEventListener('DOMContentLoaded',function(){ document.title='IGR J19552+0044 · 3D burst model'; fix(document.body); start(); });
+})();
+</script>
+<style>
+html.embed{--bg:#f6f4ef;--panel:#ffffff;--ink:#211d15;--ink2:#4f4a3e;--muted:#756e5d;--line:#e1dccf;--soft:#efeae0;--hi:#211d15;
+  --f-display:"Newsreader",Georgia,"Songti SC",serif;--f-body:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+html.embed #model .sechead{display:none}
+html.embed .panel{border-radius:8px;border-color:#ccc6b5}
+html.embed button[aria-pressed="true"]{background:#a85518;border-color:#a85518;color:#fff}
+html.embed button:hover,html.embed select:hover{border-color:#a85518}
+html.embed input[type=range]{accent-color:#a85518}
+html.embed .chartbox h3{font-family:var(--f-display);font-weight:560;font-size:15px}
+</style>
 
 <style>
 /* layout: one reading column; the 3D model and its synchronized charts sit side by side on wide screens, stacked on phones */
