@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IGR J19552 讲解说明</title>
+<style>
+/* 讲解说明：单栏阅读，左侧目录在宽屏固定；配色与演示页一致 */
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#151a22; --ink2:#4a5263; --muted:#7a8394; --line:#d8dde5; --soft:#eceff4;
+  --R:#eb6834; --L:#2a78d6; --b09:#6250d6; --b3:#1baf7a; --b10:#eda100; --good:#23803f; --warn:#a36a00; --bad:#c23b32; --accent:#2b4f8f;
+  --f-body:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; --f-mono:ui-monospace,Menlo,Consolas,monospace;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --panel:#161b22; --ink:#e7ebf1; --ink2:#aeb7c4; --muted:#7f8896; --line:#2a313c; --soft:#1d232c;
+  --R:#d95926; --L:#3987e5; --b09:#9085e9; --b3:#199e70; --b10:#c98500; --good:#58b874; --warn:#dba445; --bad:#ee7a6f; --accent:#8fb0e8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --panel:#161b22; --ink:#e7ebf1; --ink2:#aeb7c4; --muted:#7f8896; --line:#2a313c; --soft:#1d232c;
+  --R:#d95926; --L:#3987e5; --b09:#9085e9; --b3:#199e70; --b10:#c98500; --good:#58b874; --warn:#dba445; --bad:#ee7a6f; --accent:#8fb0e8; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.8}
+[hidden]{display:none!important}
+.layout{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+nav.side{position:sticky;top:20px;align-self:start;font-size:13.5px;display:grid;gap:2px}
+@media (max-width:900px){nav.side{position:static;display:flex;flex-wrap:wrap;gap:6px}nav.side a{border:1px solid var(--line);border-radius:999px;padding:2px 10px}}
+nav.side a{color:var(--ink2);text-decoration:none;padding:3px 8px;border-radius:6px}
+nav.side a:hover{background:var(--soft);color:var(--ink)}
+nav.side .back{margin-bottom:10px;color:var(--accent);font-weight:600}
+main{display:grid;gap:40px;min-width:0}
+h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.6vw,34px)}
+h2{font-size:clamp(20px,2.6vw,25px);padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16.5px;margin-top:6px}
+p{margin:0;max-width:72ch}
+section{display:grid;gap:14px;scroll-margin-top:16px}
+.lead{color:var(--ink2);font-size:16px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.say{border-left:4px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:12px 16px;display:grid;gap:6px}
+.say .tag{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.05em}
+.open{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;width:max-content;background:var(--panel)}
+.open:hover{border-color:var(--accent)}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px;max-width:74ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qa{display:grid;gap:10px}
+.qa details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.qa summary{cursor:pointer;font-weight:600}
+.qa details[open] summary{margin-bottom:6px}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12.5px}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:baseline;margin-right:4px}
+.chip{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;border:1px solid currentColor;margin-right:4px}
+.chip.g{color:var(--good)} .chip.w{color:var(--warn)} .chip.b{color:var(--bad)}
+.tl{display:grid;gap:8px}
+.tl div{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.tl b{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
+@media (max-width:600px){.tl div{grid-template-columns:1fr;gap:0}}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fig{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid}
+.fig a{display:block;background:#fff;padding:10px}
+.fig img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+.fig figcaption{padding:12px 16px 14px;font-size:14px;color:var(--ink2);display:grid;gap:6px;line-height:1.7}
+.fig figcaption b{color:var(--ink);font-size:14.5px}
+.fig .how{color:var(--accent)}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.stats span{font-size:12px;color:var(--muted)}
+.stats b{font-family:var(--f-mono);font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+.stats small{font-size:12px;color:var(--muted);font-weight:400}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.flow .st{flex:1 1 110px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;position:relative;min-width:0}
+.flow .st i{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--panel);background:var(--accent);border-radius:999px;width:20px;height:20px;display:grid;place-items:center}
+.flow .st b{font-size:14px}
+.flow .st span{font-size:12px;color:var(--muted);line-height:1.5}
+.flow .ar{align-self:center;color:var(--muted);font-size:16px}
+@media (max-width:700px){.flow .ar{display:none}.flow .st{flex-basis:45%}}
+.road{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.road div{display:grid;place-items:center;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.roadkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2)}
+.roadkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+footer{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="目录">
+  <a class="back" href="./">← 打开演示页</a>
+  <a href="#use">怎么用这两个页面</a>
+  <a href="#story">一句话和三种长度</a>
+  <a href="#bg">背景</a>
+  <a href="#method">数据处理</a>
+  <a href="#model">3D 模型</a>
+  <a href="#bands">各波段</a>
+  <a href="#physics">物理检查</a>
+  <a href="#phase">相位图</a>
+  <a href="#compare">其他源</a>
+  <a href="#qa">常见问题</a>
+  <a href="#numbers">数字速查</a>
+  <a href="#glossary">术语</a>
+</nav>
+
+<main>
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">IGR J19552+0044 · 讲解说明</div>
+  <h1>演示页逐部分讲解</h1>
+  <div class="stats">
+    <div><span>自转周期</span><b>81.29 min</b></div><div><span>轨道周期</span><b>83.60 min</b></div><div><span>拍周期</span><b>2.04 d</b></div>
+    <div><span>峰值光度</span><b>3×10¹⁷</b><small>erg s⁻¹ Hz⁻¹</small></div><div><span>圆偏振翻转</span><b>+67%→−70%</b></div><div><span>相邻爆发间隔</span><b>81.7 min</b></div>
+  </div>
+  <p class="lead">这一页是讲解用的说明书，和演示页（<a href="./">117.72.154.34/igr-j19552/</a>）一一对应：每部分说明图上画的是什么、怎么读、讲的时候说什么、数字是多少，以及听众可能问的问题。演示页负责「给人看」，这一页负责「讲之前准备」。</p>
+</header>
+  <figure class="fig"><a href="img/overview.webp" target="_blank" rel="noopener"><img src="img/overview.webp" width="1480" height="974" alt="IGR J19552+0044 系统示意"></a>
+    <figcaption><b>系统示意（3 月 25 日爆发最亮的时刻）</b>白矮星（左下小球）从填满洛希瓣的伴星（右）吸积气体：气体沿弹道飞到接入点，再被磁场接住，沿绿色那根磁力线落向磁极。黄色星号是 3 GHz 脉泽源，彩色扇面是它的辐射束（蓝为左旋，橙为右旋），黑色箭头指向地球。几何参数是独立测量值；伴星所在的方位由模型推定，吸积帘只是示意。<span class="how">讲的时候：这张图可以当开场的「一页总览」，先指白矮星和伴星，再沿吸积流走到接入点和发射源。</span></figcaption></figure>
+
+<section id="use">
+  <h2>怎么用这两个页面</h2>
+  <ul>
+    <li>讲的时候开演示页，按顶部导航从左到右讲：背景 → 数据处理 → 3D 模型 → 各波段 → 物理检查 → 相位图 → 其他源。每部分在这一页都有对应的小节，小节开头的按钮能直接在演示页打开那一部分。</li>
+    <li>演示页的 3D 模型和光变曲线是联动的：拖时间滑块、点光变曲线或「主爆发」等按钮，模型就转到那个时刻。往下翻时 3D 模型会缩成右下角小窗，讲后面几部分时也能看到。</li>
+    <li>灰底框里是「可以这样说」的口径，数字都和论文一致；「常见问题」一节准备了提问时的回答。</li>
+  </ul>
+</section>
+
+<section id="story">
+  <h2>一句话和三种长度</h2>
+  <div class="say"><span class="tag">一句话</span><p>一颗正在吸积的白矮星双星，发出了明亮的相干射电爆发；它的自转和轨道周期都已知，所以能检验爆发到底来自磁层的哪里。</p></div>
+  <div class="grid2">
+    <div class="box"><h3>3 分钟版</h3><ol><li>背景：极化星的射电耀发，为什么问「吸积会不会把相干辐射关掉」。</li><li>发现：2025 年 9 月 VLASS 抓到 3 GHz 爆发；3 月 25 日的 VLA 档案里有一次完整爆发。</li><li>结论：亮度和 J1745−5051 相当，圆偏振在爆发里翻转，爆发时正在大量吸积。</li></ol></div>
+    <div class="box"><h3>10 分钟版</h3><ol><li>背景（2 分钟）</li><li>数据怎么处理（1 分钟，只讲第 3、4、5 步）</li><li>3D 模型：点「主爆发」按四个时刻讲（3 分钟）</li><li>模型哪里不对：点「预言的第二次爆发」（1 分钟）</li><li>相位图：轨道相位固定（1 分钟）</li><li>对比与特点（2 分钟）</li></ol></div>
+    <div class="box"><h3>20 分钟版</h3><p>在 10 分钟版基础上加：各波段（频率和发射高度、子频段延迟），物理检查逐行过一遍，ASKAP 的 2023、2026 年事件，以及下一步观测。</p></div>
+  </div>
+  <h3>10 分钟版的时间分配</h3>
+  <div class="road" role="img" aria-label="10 分钟讲解时间分配">
+    <div style="flex:2;background:#4f6d8f">背景 2′</div><div style="flex:1;background:#6b7a8f">数据 1′</div><div style="flex:3;background:#1b8f63">3D 模型 3′</div><div style="flex:1;background:#c23b32">模型问题 1′</div><div style="flex:1;background:#6250d6">相位 1′</div><div style="flex:2;background:#a36a00">对比与特点 2′</div>
+  </div>
+  <figure class="fig"><a href="img/fig1.webp" target="_blank" rel="noopener"><img src="img/fig1.webp" width="1500" height="1370" alt="论文图 1：发现与光变" loading="lazy"></a>
+    <figcaption><b>论文图 1：发现</b>(a) 四次 VLASS 巡天的快速成图和 3 月 25 日的 VLA 图像，只有 2025 年 9 月那次看到这个源。(b) 2017–2026 年的射电光变：各巡天的上限（倒三角）、两次 VLA 爆发的峰值（星）、ASKAP 的星表探测和 2023、2026 年的圆偏振事件（空心菱形，|V| 是总流量的下限）。(c) 9 月 VLASS 三次扫过的 I 和 V：6.6 分钟内从左旋变成右旋。(d)(e) ZTF 光学光变：爆发时这颗星处在 2018 年以来最亮的状态。<span class="how">讲的时候：先指 (a) 说明它平时测不到，再指 (b) 里的两颗星，最后用 (d)(e) 说明爆发时正在大量吸积。</span></figcaption></figure>
+</section>
+
+<section id="bg">
+  <h2>背景</h2>
+  <a class="open" href="./#background">在演示页打开「背景」</a>
+  <h3>要讲清的三件事</h3>
+  <ol>
+    <li><b>极化星和异步极化星。</b>极化星是一种双星：一颗磁场极强（千万到一亿高斯）的白矮星，从低质量伴星那里吸积气体，气体沿磁力线直接落到白矮星的磁极上。一般极化星的自转和轨道同步；异步极化星的白矮星转得比轨道快或慢一点，这颗快 2.8%，所以它的磁层每 2.04 天（拍周期）相对伴星转一圈。</li>
+    <li><b>要回答的问题。</b>Yang（2026）预言：吸积率超过某个临界值，磁层里会充满热等离子体，把相干辐射「淹掉」。IGR J19552+0044 正在吸积，又发出了峰值超过 10¹⁷ erg s⁻¹ Hz⁻¹ 的相干爆发，正好拿来检验这个预言。</li>
+    <li><b>作为对比的长周期射电暂现源（LPT）。</b>2022 年起，射电巡天陆续发现一类源：每隔几分钟到几小时闪一次，脉冲是相干辐射、偏振度很高，并且严格按周期重复；已有几个被证认为白矮星双星。这颗源的爆发和它们一样亮，但严格的周期性还没有测出来，讲的时候不要把它称为 LPT，只说「亮度相当」。</li>
+  </ol>
+  <div class="say"><span class="tag">可以这样说</span><p>这颗星的好处是「什么都量过」：光学告诉我们它的自转 81.29 分钟、轨道 83.60 分钟，X 射线告诉我们它的吸积率。所以射电爆发出现在哪个相位，可以直接对到几何上去。大多数 LPT 只有一个射电周期，分不清是自转还是轨道。</p></div>
+  <h3>时间线怎么讲</h3>
+  <p>演示页左下的时间线不必逐条念，抓三个节点：1982 年 AM Her 的耀发说明极化星本来就会发射圆偏振射电；2022 年 LPT 作为一类出现；2026 年 J1745−5051 等吸积型激变变星也被确认为 LPT。我们的结果接在最后。</p>
+  <h3>「本工作现状」三栏</h3>
+  <p>讲到最后一栏「未解决」时要坦白：目前只有一对相邻爆发，没有模型能全部对上。这不是弱点，正好说明下一步需要什么观测。</p>
+</section>
+
+<section id="method">
+  <h2>数据处理</h2>
+  <a class="open" href="./#method">在演示页打开「数据处理」</a>
+  <div class="flow" role="img" aria-label="数据处理流程">
+    <div class="st"><i>1</i><b>下载</b><span>公开档案的原始可见度</span></div><span class="ar">→</span>
+    <div class="st"><i>2</i><b>定标</b><span>去掉仪器的影响</span></div><span class="ar">→</span>
+    <div class="st"><i>3</i><b>扣场源</b><span>减掉视场里别的源</span></div><span class="ar">→</span>
+    <div class="st"><i>4</i><b>光变曲线</b><span>对准星，每 5–10 秒一点</span></div><span class="ar">→</span>
+    <div class="st"><i>5</i><b>对照检验</b><span>空白位置定噪声</span></div><span class="ar">→</span>
+    <div class="st"><i>6</i><b>换算相位</b><span>质心时间、自转和拍相位</span></div><span class="ar">→</span>
+    <div class="st"><i>7</i><b>比较模型</b><span>几何用测量值，只拟合辐射锥</span></div>
+  </div>
+  <p>演示页按八步列出。讲的时候不用每步都说，重点在第 3、4、5 步，它们决定了「信号是不是真的」。</p>
+  <div class="box">
+    <h3>第 1–2 步：下载与定标</h3>
+    <p>数据全部来自公开档案：VLA、VLASS 来自美国国立射电天文台，ASKAP 来自澳大利亚 CASDA。下来的是「可见度」，即每一对天线测到的信号。定标用的是档案自带的官方流水线定标表，改正天线增益、频率响应和偏振泄漏。</p>
+  </div>
+  <div class="box">
+    <h3>第 3 步：扣掉视场里的其他源</h3>
+    <p>射电望远镜一次看到一大片天，视场里还有很多别的射电源，它们的旁瓣会在目标位置引起起伏。做法是先成一幅深图，找出其他源，再从数据里减掉，只留下目标附近。</p>
+  </div>
+  <div class="box">
+    <h3>第 4 步：对准目标、做光变曲线</h3>
+    <p>把相位中心对准 Gaia 给出的位置（按自行推到观测当天），每 5–10 秒平均一次，得到总强度 I 和圆偏振 V 随时间的曲线。V 是左右旋圆偏振之差：VLA 直接测左右旋，ASKAP 测两个线偏振方向，V 由交叉项算出。</p>
+  </div>
+  <div class="box">
+    <h3>第 5 步：对照位置（最关键）</h3>
+    <p>在目标周围 8–16 个空白位置做完全相同的处理。空白位置不该有信号，它们的起伏就是噪声和残余干扰的真实水平。目标位置的信号要超过所有对照位置才算探测。ASKAP 39 份快照共用了 624 个对照位置，最强的对照只到 5.5 倍噪声，而 2019 和 2026 年的两次事件分别是 9.4 和 6.5 倍。</p>
+  </div>
+  <div class="box">
+    <h3>第 6 步：换成相位</h3>
+    <p>地球绕太阳转，同一颗星的信号到达时间会差几十秒到八分钟，所以先换成太阳系质心时间。然后用光学定的自转历表（周期 81.28881 分钟，零点在光学极大）算自转相位。拍相位由光学亮度随拍周期的变化来定。这样 2019 年的 ASKAP 和 2025 年的 VLA 就能放在同一把尺子上比。</p>
+  </div>
+  <div class="say"><span class="tag">可以这样说</span><p>判断真假靠的是「对照位置」：同样的处理在周围空白的地方做十几遍，看噪声能有多大。我们的爆发比所有空白位置都强得多。</p></div>
+</section>
+
+<section id="model">
+  <h2>3D 模型</h2>
+  <a class="open" href="./#model">在演示页打开「3D 模型」</a>
+  <h3>图上每样东西是什么</h3>
+  <ul>
+    <li><b>白矮星</b>（中间的白球，画大了 4 倍才看得见）和<b>伴星</b>（棕色大球，按洛希瓣大小画）。两星中心距离记为 a，约 42 万公里。</li>
+    <li><b>灰色细圈</b>：洛希瓣在轨道面上的轮廓。伴星把气体从两瓣交界处（L1 点）送出来。</li>
+    <li><b>棕色曲线</b>：吸积流。先沿弹道飞到 0.55 a 处（接入点），再被磁场接住，沿磁力线落向磁极。</li>
+    <li><b>灰色磁力线</b>：接入点那一根完整的偶极磁力线；另有几根淡灰的是白矮星磁层的示意。</li>
+    <li><b>彩色点和闭合曲线</b>：0.9（紫）、2–4（绿）、10 GHz（黄）的发射点，以及回旋频率等于这几个频率的位置。</li>
+    <li><b>彩色扇面</b>：所选频率的辐射锥，靠近磁力线方向的一侧不亮，越过 84° 的锥面后亮起来；橙色一半是右旋，蓝色一半是左旋。</li>
+    <li><b>黑色箭头</b>：指向地球的方向，固定不动；白矮星和磁场在转。</li>
+    <li><b>半透明棕色面</b>：吸积帘，也就是沿吸积流把气体接住的那些磁力线；「吸积帘」按钮可以开关。<b>黑色小圈</b>：视线进入吸积帘的地方。</li>
+  </ul>
+  <figure class="fig"><a href="img/concept.webp" target="_blank" rel="noopener"><img src="img/concept.webp" width="1209" height="1292" alt="中文机制示意" loading="lazy"></a>
+    <figcaption><b>机制示意（中文版）</b>第 1 步：辐射来自连到吸积流的那根磁力线，频率越高越靠近白矮星。第 2、4 步：辐射集中在几乎垂直于磁力线的薄锥面上，视线在垂直面的哪一侧决定看到右旋还是左旋。第 3 步：白矮星自转，带着磁力线和辐射束一起转，四个时刻依次扫过地球。第 5 步：看到的爆发，缓坡对应辐射束的外侧，陡边对应锥面。为了看得清，图中偏离 90° 的角度放大了 3 倍，标出的 α 是真实值。<span class="how">讲的时候：这张图比 3D 更适合第一次讲机制：按第 1 步到第 5 步指着讲，再切回演示页看 3D。</span></figcaption></figure>
+  <h3>按「主爆发」按钮，分四个时刻讲（3 GHz）</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>时刻（UT）</th><th>视线与磁力线夹角 α</th><th>看到什么</th><th>物理含义</th></tr></thead>
+    <tbody>
+      <tr><td class="n">16:53:36</td><td class="n">100.7°</td><td>弱的右旋辐射慢慢变亮</td><td>视线在锥面外侧的缓坡上</td></tr>
+      <tr><td class="n">16:56:05</td><td class="n">91.5°</td><td>右旋变左旋</td><td>视线越过垂直于磁场的那个面</td></tr>
+      <tr><td class="n">16:58:01</td><td class="n">84.3°</td><td>左旋、最亮</td><td>视线贴着锥面</td></tr>
+      <tr><td class="n">16:59:05</td><td class="n">80.2°</td><td>辐射消失</td><td>视线进入锥内，那里没有辐射</td></tr>
+    </tbody>
+  </table></div>
+  <div class="say"><span class="tag">可以这样说</span><p>这种辐射叫电子回旋脉泽，它几乎垂直于磁场射出，像一个张得很开的灯罩。白矮星每转一圈，灯罩边缘扫过地球一次，我们就看到一次爆发。磁场指向我们时是右旋，背离时是左旋，所以爆发中间会翻转。</p></div>
+  <figure class="fig"><a href="img/fig2.webp" target="_blank" rel="noopener"><img src="img/fig2.webp" width="1284" height="1293" alt="论文图 2：两次爆发与磁流管模型" loading="lazy"></a>
+    <figcaption><b>论文图 2：两次相邻爆发与磁流管模型</b>(a) 接入点那根磁力线、2/3/4 GHz 的发射点和 16 MG 偶极场的共振层。(b) 发射点处的辐射锥：切线、视线夹角 α、84° 锥面和 90° 垂直面。(c) 爆发中的四个时刻。(d) 3 月 25 日整段 88 分钟：开头 25 秒是上一次爆发左旋的尾巴，81.7 分钟后是完整的主爆发；灰线是模型，16:15 预言的第二次爆发在数据里没有。(e) 主爆发放大，点是数据，实线是模型，虚线是不含峰值处 30 秒右旋尖峰的模型。<span class="how">讲的时候：(d) 是最重要的一栏：左右两端相隔 81.7 分钟的两次爆发，中间灰色的「predicted」就是模型的失败之处。</span></figcaption></figure>
+  <h3>然后按「预言的第二次爆发」</h3>
+  <p>同一个模型说，半圈之后（16:15 左右）灯罩的另一边会再扫过地球一次，应该有 4–8 mJy 的爆发，但数据只有不到 0.4 mJy。模型给的相邻爆发间隔是 84 分钟，实测是 81.7 分钟。这两条说明这个模型不对，物理检查一节会列全。</p>
+  <p>打开「吸积帘」（默认打开）可以看到：这时源射向地球的视线正好穿过吸积帘，黑色小圈是视线进入吸积帘的地方，光变曲线上模型的那一段变成灰色点线；主爆发时视线不碰吸积帘。按论文的几何计算，只要源贴在吸积帘朝轨道前进方向的一面外 0.01–0.03 a（约 4,000–13,000 km），16:15–16:22 整段都被挡住。所以第二次爆发可以由吸积帘解释，81.7 分钟和 84 分钟的间隔差还解释不了。</p>
+  <h3>讲的时候注意</h3>
+  <ul>
+    <li>这是「候选模型」的样子，不是我们的结论；结论是「关于磁场对称的辐射，在两个可能的位置都被排除了」。</li>
+    <li>白矮星放大了 4 倍；角度是真实的，没有放大。</li>
+    <li>图上文字默认关掉，需要时点「标签」按钮；左下角是图例。</li>
+  </ul>
+</section>
+
+<section id="bands">
+  <h2>各波段</h2>
+  <a class="open" href="./#bands">在演示页打开「各波段」</a>
+  <h3>核心想法：频率对应高度</h3>
+  <p>电子回旋频率只由磁场决定，ν = 2.8 MHz × B（高斯）。偶极场越靠近白矮星越强，所以频率越高，发射位置越靠里：0.9 GHz 在 0.56 a，3 GHz 在 0.39 a，10 GHz 在 0.27 a。</p>
+  <div class="grid2">
+    <div class="box"><h3><span class="dot" style="background:var(--b09)"></span>0.9 GHz（ASKAP）</h3><p>看到三次圆偏振事件：2019 年（星表已有）、2023 年（2 小时跟踪的第二圈）、2026 年 7 月（39 份快照盲搜的新发现，最后 105 秒 V = −3.2 mJy）。这个频率接近模型的低频截止。</p></div>
+    <div class="box"><h3><span class="dot" style="background:var(--b3)"></span>2–4 GHz（VLA、VLASS）</h3><p>主要结果都在这里：3 月 18 日、3 月 25 日的 VLA 和 9 月的 VLASS。主爆发 5 分钟、峰值 10 mJy，+67% 翻到 −70%，线偏振低于 14%。</p></div>
+    <div class="box"><h3><span class="dot" style="background:var(--b10)"></span>10 GHz（VLA）</h3><p>2018、2019 年各两段，共约 80 分钟。我们重新处理后，2018 年为 0.079 mJy（和 Barrett 等 2020 年发表的 79±5 μJy 一致），2019 年为 0.126 mJy，圆偏振不到一成。2019 年 3 月 5 日 18:17–18:20 有一次 3 分钟增亮，比同一扫描其他时段高 0.08 mJy（最亮的 1 分钟高 0.13 mJy），位置就在 Gaia 位置上；V 偏负，只算提示。</p></div>
+  </div>
+  <div class="figrow">
+  <figure class="fig"><a href="img/vlass.webp" target="_blank" rel="noopener"><img src="img/vlass.webp" width="1500" height="706" alt="图 A3：VLASS 扫过" loading="lazy"></a>
+    <figcaption><b>附录图 A3：9 月 VLASS 的扫过</b>左：三次扫过的 I（上）和 V（下）图像，十字是 Gaia 位置；V 为正是右旋。右：两次主要扫过在四个 0.5 GHz 子频段的流量。第一次是左旋，6.6 分钟后的第二次是右旋。</figcaption></figure>
+  <figure class="fig"><a href="img/march.webp" target="_blank" rel="noopener"><img src="img/march.webp" width="1286" height="951" alt="图 A5：三月爆发细节" loading="lazy"></a>
+    <figcaption><b>附录图 A5：三月爆发的细节</b>(a) 主爆发的右旋和左旋流量分开画；(b) 圆偏振度 V/I 由正变负；(c) 翻转前后两段的 V 图像，同一个位置先正后负；(d) 3 月 18 日的 20 分钟观测，开头是一次爆发的尾巴，阴影是把 3 月 25 日的爆发按 121 个轨道周期往回推的位置；(e) 两次爆发左旋结束段对齐比较。<span class="how">讲的时候：(c) 很直观：同一个点源，先红后蓝。</span></figcaption></figure>
+  <figure class="fig"><a href="img/linpol.webp" target="_blank" rel="noopener"><img src="img/linpol.webp" width="1416" height="605" alt="图 A2：线偏振" loading="lazy"></a>
+    <figcaption><b>附录图 A2：没有线偏振</b>(a) 爆发的 I 和 V；(b) 线偏振流量（点）与 16 个对照位置的范围（带）：爆发时也落在对照范围里，峰值处线偏振低于 14%；(c) 随 V 变化的交叉项，按定标残余泄漏处理。<span class="how">讲的时候：和 J1745−5051 的高线偏振对比着讲。</span></figcaption></figure>
+  <figure class="fig"><a href="img/askap.webp" target="_blank" rel="noopener"><img src="img/askap.webp" width="1384" height="1056" alt="图 A6：ASKAP 0.9 GHz" loading="lazy"></a>
+    <figcaption><b>附录图 A6：ASKAP 0.9 GHz</b>(a) 各次事件的 V 对自转相位（2019、2026 年快照，2023 年两圈，2021 年 9 小时折叠）；(b) 2026 年 7 月 29 日快照，最后 105 秒出现爆发；(c) 2021 年 8 月 9 小时跟踪逐圈画，6.6 圈都没有；(d) 39 份快照的盲搜：目标位置（刻线）和 624 个对照位置（直方图）的最大信噪比。<span class="how">讲的时候：(c) 用来回答「为什么看不到连续周期」：连续 6.6 圈都不亮。</span></figcaption></figure>
+  </div>
+  <h3>三张图怎么读</h3>
+  <ol>
+    <li><b>主爆发在三个子频段的圆偏振</b>：点是数据，线是模型，短竖线是模型里右旋变左旋的时刻。频率越高越晚：低频先翻转、先截止。方向和模型一致，但实测每 GHz 晚 13–24 秒，模型给 44 秒，模型偏大。</li>
+    <li><b>哪个频率来自磁力线的哪里</b>：横轴是到白矮星的距离，纵轴是回旋频率。黑线是 16 MG，虚线是 10 和 31 MG 两种极端。灰色区域是接入点以外：那里磁力线上没有吸积气体，所以模型预言频谱在 0.7–1.0 GHz 附近截断。</li>
+    <li><b>模型：各波段应收到的信号</b>：把同一个辐射锥套到 0.9 和 10 GHz 上，看它们什么时候扫过地球。0.9 GHz 比 3 GHz 早约两分钟，10 GHz 晚约两分钟。这是预言，没有同时观测检验过。</li>
+  </ol>
+</section>
+
+<section id="physics">
+  <h2>物理检查</h2>
+  <a class="open" href="./#physics">在演示页打开「物理检查」</a>
+  <p>这一部分是对模型的「体检表」，用来回答「模型合不合理」。建议按颜色分三段讲。</p>
+  <div class="box">
+    <h3><span class="chip g">成立</span>五条</h3>
+    <ul>
+      <li>辐射是相干的：亮温度超过 10¹² K，非相干的回旋同步辐射最多 10¹⁰ K。</li>
+      <li>频率定磁场、磁场定位置：三个频率的发射点都在白矮星的洛希瓣以内。</li>
+      <li>翻转发生在视线垂直于磁场处：拟合的变号位置 91.5°，接近 90°。</li>
+      <li>爆发时长对得上：视线每分钟扫过 4°，5.2 分钟扫过约 21°；2° 宽的锥面半分钟扫完，对应 40 秒内的截止。</li>
+      <li>能量够：爆发的射电功率约 10²⁷ erg/s，只占吸积功率的一小部分。</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3><span class="chip w">假设</span>两条</h3>
+    <ul>
+      <li>脉泽需要稀薄等离子体，吸积柱本身太密，所以发射区应在吸积流边缘较稀薄的磁力线上；3D 图把它画在了吸积柱那根线上，是简化。</li>
+      <li>几何参数（16 MG、38.4°、65°、0.55 a）都是独立测量值；辐射锥形状只对 3 月 25 日拟合。</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3><span class="chip b">不符</span>四条</h3>
+    <ul>
+      <li>预言半圈后的第二次爆发没有出现。</li>
+      <li>相邻爆发间隔：模型 84 分钟，实测 81.7 分钟。</li>
+      <li>频率延迟：模型偏大一倍左右。</li>
+      <li>换到其他日期对不上：3 月 18 日的偏振不对，9 月预言的反转相位 0.55，实测 0.47。</li>
+    </ul>
+  </div>
+  <div class="say"><span class="tag">可以这样说</span><p>这个模型把爆发的形状和翻转解释得很好，但它预言的第二次爆发没出现，间隔也差了两分钟，所以我们不把它当答案。它的价值在于给出了可检验的预言，下一次观测就能判断。</p></div>
+</section>
+
+<section id="phase">
+  <h2>相位图</h2>
+  <a class="open" href="./#phase">在演示页打开「相位图」</a>
+  <h3>左图：每个历元放到同一自转相位上</h3>
+  <ul>
+    <li>每一行是一次观测，纵轴单位标在最左边（射电 mJy，10 GHz 为 μJy，光学为相对流量），左侧色条表示波段。</li>
+    <li>最上面是 TESS 光学的自转调制，零点就是光学极大。</li>
+    <li>橙点 V &gt; 0，蓝点 V &lt; 0，灰线是总强度。0.9 GHz 的几行只按数据画符号，不标左右旋（ASKAP 在 2021 年前后的符号约定还没对齐）。</li>
+    <li>竖虚线随 3D 模型的时间移动。</li>
+  </ul>
+  <p>要指出的现象：不同日期的爆发落在不同的自转相位上，3 月 25 日在 0.24，9 月在 0.47，3 月 18 日在 0.74。</p>
+  <h3>右图：自转相位对拍相位</h3>
+  <p>拍相位等于自转相位减去轨道相位（取小数部分）。如果爆发总在同一个轨道相位出现，那么自转相位就等于拍相位加一个常数，点会落在一条斜率为 1 的斜线上。三次 3 GHz 反转正好落在一条虚线上，轨道相位相差不到 0.1 圈。</p>
+  <div class="say"><span class="tag">可以这样说</span><p>几天之内，爆发在自转相位上挪了半圈，但在轨道相位上几乎没动。固定在白矮星表面的磁力线做不到这一点，说明辐射和伴星或吸积流的方位有关。</p></div>
+  <p>图上的空心小圈是磁流管模型预言的翻转位置，可以看到它和数据不在一条线上。</p>
+  <figure class="fig"><a href="img/fig3.webp" target="_blank" rel="noopener"><img src="img/fig3.webp" width="1500" height="885" alt="论文图 3：拍相位几何" loading="lazy"></a>
+    <figcaption><b>论文图 3：拍相位几何与各历元的反转</b>上排：在随轨道转动的坐标系里，四个拍相位下的双星（洛希瓣、弹道吸积流、0.55 a 的接入点、16 MG 的 3 GHz 共振层、磁轴投影、接入点那根磁力线）。下排：各历元反转（3 GHz）或爆发起始（0.9 GHz，窄条；黑色为爆发）所在的自转相位，画在它的拍相位上；细线是模型预言视线垂直于磁场的自转相位。<span class="how">讲的时候：上排说明「拍相位变化 = 白矮星相对伴星转了多少」；下排的三个 3 GHz 点落在同一条斜线上。</span></figcaption></figure>
+</section>
+
+<section id="compare">
+  <h2>与其他源对比</h2>
+  <a class="open" href="./#compare">在演示页打开「其他源」</a>
+  <h3>光度–周期图怎么读</h3>
+  <p>横轴是周期，纵轴是峰值光度，都是对数。黑点是本源，紫点是 LPT，黄点是白矮星脉冲星，绿点是普通极化星。本源比普通极化星亮一到两个量级，落在 J1745−5051 的 62 个脉冲的范围里（紫色竖条）。</p>
+  <figure class="fig"><a href="img/fig4.webp" target="_blank" rel="noopener"><img src="img/fig4.webp" width="1447" height="1360" alt="论文图 4：光度、发生率与能量" loading="lazy"></a>
+    <figcaption><b>论文图 4：光度、发生率与能量</b>(a) 峰值光度对周期，紫色框是 J1745−5051 那 62 个脉冲的范围，本源落在里面；(b) 500 pc 内 107 个磁激变变星在 VLASS 里的 3 GHz 光度对距离，这次爆发是唯一超过 10¹⁷ 的探测；(c) 活跃比例与每次快照占空比的约束；(d) 14 个异步系统的 3 GHz 峰值射电功率对单极感应功率，本源的爆发功率高于单靠伴星切割磁场能提供的上限。<span class="how">讲的时候：(a) 用于对比，(b) 用于说「普查里只有它」。</span></figcaption></figure>
+  <h3>四类系统怎么区分</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>类别</th><th>代表</th><th>周期来自</th><th>偏振</th><th>是否吸积</th></tr></thead>
+    <tbody>
+      <tr><td>本源：异步极化星</td><td>IGR J19552+0044</td><td>白矮星自转，爆发锁在轨道相位</td><td>圆偏振、爆发内翻转，无线偏振</td><td>是</td></tr>
+      <tr><td>吸积极化星</td><td>ASKAP J1745−5051</td><td>约等于轨道周期</td><td>椭圆偏振，线偏振 23–97%</td><td>是</td></tr>
+      <tr><td>白矮星 + M 矮星（分离）</td><td>ILT J1101、GLEAM-X J0704</td><td>轨道周期</td><td>线偏振为主</td><td>否</td></tr>
+      <tr><td>白矮星脉冲星</td><td>AR Sco、J1912−4410</td><td>白矮星自转或拍频，分钟级</td><td>宽频同步辐射</td><td>否</td></tr>
+    </tbody>
+  </table></div>
+  <h3>五个特点（结尾时总结）</h3>
+  <ol>
+    <li>自转、轨道两个周期都测出来了。</li>
+    <li>一次爆发里圆偏振翻转，没有线偏振。</li>
+    <li>爆发锁在轨道相位上。</li>
+    <li>爆发时正在大量吸积，吸积率高于预言会熄灭相干辐射的临界值。</li>
+    <li>模型能被检验，目前的模型没通过。</li>
+  </ol>
+</section>
+
+<section id="qa">
+  <h2>常见问题</h2>
+  <div class="qa">
+    <details><summary>没探测到连续的射电周期，能用占空比低解释吗？</summary><p>只能解释一部分。要分开两个量：每圈占空比（一次爆发约 5 分钟，占 81 分钟的约 6%）和活跃比例（多少圈真的有爆发朝向我们）。占空比低能解释为什么短时间的快照很少抓到；解释不了长时间连续观测里看不到一串脉冲。3 GHz 只有 3 月 25 日一段 88 分钟的长观测，里面恰好有相邻两次爆发。0.9 GHz 在 2021 年 8 月连续 9 小时（6.6 圈）一次都没有，当时光学处于深低态；2023 年的 2 小时跟踪只在第二圈出现事件。39 份快照按「每圈都发」应看到约 8–9 次，实际 2 次。所以这个源会连续多圈不亮，可能和吸积状态有关，需要几圈以上的连续 3 GHz 观测来定。</p></details>
+    <details><summary>81.7 分钟能叫周期吗？</summary><p>目前只叫「相邻爆发间隔」。它在自转周期（81.29 分钟）和轨道周期（83.60 分钟）之间，比两者都不完全吻合，只有一对爆发，所以不定为周期。三种读法都还可能：辐射随白矮星转一圈、按轨道时钟但有约 2 分钟的抖动、或者一个约 81.6 分钟的单一周期。</p></details>
+    <details><summary>怎么确定是这颗星发的，不是干扰或别的源？</summary><p>三条：位置上，爆发出现在 Gaia 位置上，图像里是点源；对照上，同样处理的十几个空白位置都没有类似信号；偏振上，视场里其他亮源的圆偏振度不超过 0.11，而爆发是 0.5–0.7 并且翻转。</p></details>
+    <details><summary>为什么说吸积没有把辐射关掉？</summary><p>9 月的爆发出现在 2018 年以来光学最亮的状态，NuSTAR 测得同一颗星的吸积率约 3×10⁻¹¹ 太阳质量每年，高于 Yang（2026）预言的临界值（16 MG、0.77 太阳质量时约 1.6×10⁻¹¹）。可能的解释是发射区在吸积流边缘较稀薄的磁力线上。</p></details>
+    <details><summary>线偏振为什么重要？</summary><p>J1745−5051 的脉冲线偏振很高，作者认为来自相对论性电子。我们的爆发线偏振低于 14%，翻转处两种旋向叠加相消，说明发射机制或发射区和 J1745 不同。</p></details>
+    <details><summary>ASKAP 的事件为什么不说左旋还是右旋？</summary><p>我们发现视场里亮源的仪器泄漏在 2021 年前后整体反号，ASKAP 的数据记录方式在这期间也变过。文献说两个时期约定相同，和我们看到的不一致，所以 2023、2026 年的事件只说同号，不定旋向。</p></details>
+    <details><summary>10 GHz 有没有爆发？</summary><p>没有 3 GHz 那样的亮爆发：10 秒的 5σ 门限是 0.26–0.30 mJy，没有点超过。但 2019 年 3 月 5 日有一次 3 分钟的弱增亮，比平时高 0.08 mJy；对照位置上同样长的 416 个窗口，最大起伏只有 0.063 mJy。差值图的峰值在 Gaia 位置上，长短基线都有，去掉任何一根天线都还在。V 偏负（左旋），只算提示。2018 年第二段开头也偏高，但来自短基线、位置偏了 0.7″，不算。</p></details>
+    <details><summary>第二次爆发是不是被伴星或吸积帘挡住了？</summary><p>伴星挡不住：16:15 时伴星偏离视线约 77°，光线离伴星中心约 0.6 a，伴星半径只有 0.2–0.3 a；轨道倾角 65°，这个系统本身也不掩食。吸积帘挡得住：按吸积率估算，它的电子密度约 4×10¹¹–10¹³ cm⁻³，3 GHz 的电波穿不过去。模型里源和锥跟着吸积流，相对双星几乎不动，转的是我们的视线，两次扫过是从几乎相反的两边看源；源若贴在吸积帘朝轨道前进方向的一面外 0.01–0.03 a，16:15–16:22 的视线整段穿过吸积帘，16:52–16:59 的视线不碰。为什么脉泽偏偏在这一面，现在的数据还说不了。</p></details>
+    <details><summary>伴星发出的可能？</summary><p>快速自转的 M 矮星也会有爆发内翻转（WW PsA）。但本源峰值光度是 WW PsA 的 100 倍；而且来自伴星的爆发应每 83.6 分钟重复，实测 81.7 分钟，需要 2 分钟的抖动才行。</p></details>
+    <details><summary>下一步要什么观测？</summary><p>三件：3 GHz 连续三圈以上，定相邻爆发间隔（81.3 还是 84 分钟）；不同拍相位各跟踪一次，看会不会出现每圈第二次爆发；0.7–4 GHz 同时覆盖，看频谱是否在接入点对应的频率截断。</p></details>
+  </div>
+</section>
+
+<section id="numbers">
+  <h2>数字速查</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>量</th><th>值</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>自转周期 / 轨道周期 / 拍周期</td><td class="n">81.29 min / 83.60 min / 2.04 d</td><td>光学计时</td></tr>
+      <tr><td>距离</td><td class="n">166.5 pc</td><td>Gaia</td></tr>
+      <tr><td>3 月 25 日主爆发</td><td class="n">峰值 10.1 mJy，5.2 min</td><td>VLA 25A-404</td></tr>
+      <tr><td>圆偏振翻转</td><td class="n">+67% → −70%</td><td>同上</td></tr>
+      <tr><td>线偏振上限</td><td class="n">峰值 &lt;14%，全程 &lt;23%，翻转处 &lt;34%</td><td>全偏振定标</td></tr>
+      <tr><td>相邻爆发间隔</td><td class="n">81.7 ± 0.2 min</td><td>同上</td></tr>
+      <tr><td>峰值光度</td><td class="n">3×10¹⁷ erg s⁻¹ Hz⁻¹</td><td>按 166.5 pc</td></tr>
+      <tr><td>9 月 VLASS 两次扫过</td><td class="n">3.6 mJy（−56%）→ 8.9 mJy（+48%），相隔 6.6 min</td><td>VLASS 4.1</td></tr>
+      <tr><td>2026-07-29 ASKAP</td><td class="n">V = −3.2 ± 0.3 mJy，最后 105 s</td><td>盲搜</td></tr>
+      <tr><td>ASKAP 盲搜</td><td class="n">39 份快照，624 个对照，2 次事件</td><td>本文</td></tr>
+      <tr><td>吸积率</td><td class="n">≈3×10⁻¹¹ M☉/yr</td><td>Agarwal &amp; Rana 2026</td></tr>
+      <tr><td>普查</td><td class="n">500 pc 内 107 个磁激变变星，唯一一次探测</td><td>VLASS</td></tr>
+      <tr><td>轨道相位一致性</td><td class="n">三次反转相差 &lt;0.1 圈</td><td>本文</td></tr>
+      <tr><td>模型几何</td><td class="n">16 MG，38.4°，65°，0.55 a</td><td>独立测量</td></tr>
+      <tr><td>3 GHz 发射点</td><td class="n">0.39 a，1.1 kG</td><td>模型</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="glossary">
+  <h2>术语</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>术语</th><th>白话</th></tr></thead>
+    <tbody>
+      <tr><td>长周期射电暂现源（LPT）</td><td>隔几分钟到几小时闪一次的射电源，比普通脉冲星慢得多</td></tr>
+      <tr><td>极化星 / 异步极化星</td><td>强磁场白矮星吸积伴星气体的双星；异步指自转和轨道不同步</td></tr>
+      <tr><td>拍周期 / 拍相位</td><td>自转和轨道「对齐一次」所需时间（这里 2.04 天）及其进度</td></tr>
+      <tr><td>圆偏振 V，右旋 / 左旋</td><td>电场旋转的方向；V 为正是右旋，为负是左旋</td></tr>
+      <tr><td>电子回旋脉泽</td><td>电子在磁场里绕圈时放大出的相干射电辐射，频率由磁场决定，几乎垂直于磁场射出</td></tr>
+      <tr><td>吸积流接入点</td><td>伴星流来的气体被白矮星磁场「接住」的位置，这里在 0.55 a</td></tr>
+      <tr><td>可见度</td><td>干涉阵列的原始测量：每对天线测到的信号</td></tr>
+      <tr><td>a</td><td>两星中心的距离，约 42 万公里</td></tr>
+      <tr><td>mJy / μJy</td><td>射电流量单位，1 mJy = 1000 μJy</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>本页随演示页更新。数字以论文第二十三轮稿为准；10 GHz 结果出来后会补上。</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IGR J19552 射电爆发演示</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column; the 3D model and its synchronized charts sit side by side on wide screens, stacked on phones */
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#151a22; --ink2:#4a5263; --muted:#7a8394; --line:#d8dde5; --soft:#eceff4;
+  --R:#eb6834; --L:#2a78d6; --b09:#6250d6; --b3:#1baf7a; --b10:#eda100; --bir:#e34948; --bopt:#e87ba4; --bx:#52514e; --s1:#6fd6b0; --s2:#1baf7a; --s3:#0b6e4d; --matter:#a8674c; --good:#23803f; --warn:#a36a00; --bad:#c23b32; --hi:#151a22;
+  --f-display:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --panel:#161b22; --ink:#e7ebf1; --ink2:#aeb7c4; --muted:#7f8896; --line:#2a313c; --soft:#1d232c;
+  --R:#d95926; --L:#3987e5; --b09:#9085e9; --b3:#199e70; --b10:#c98500; --bir:#e66767; --bopt:#d55181; --bx:#c3c2b7; --s1:#16795a; --s2:#2fb98a; --s3:#93e8cb; --matter:#c48668; --good:#58b874; --warn:#dba445; --bad:#ee7a6f; --hi:#e7ebf1; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --panel:#161b22; --ink:#e7ebf1; --ink2:#aeb7c4; --muted:#7f8896; --line:#2a313c; --soft:#1d232c;
+  --R:#d95926; --L:#3987e5; --b09:#9085e9; --b3:#199e70; --b10:#c98500; --bir:#e66767; --bopt:#d55181; --bx:#c3c2b7; --s1:#16795a; --s2:#2fb98a; --s3:#93e8cb; --matter:#c48668; --good:#58b874; --warn:#dba445; --bad:#ee7a6f; --hi:#e7ebf1; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.65;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,4vw,38px);font-weight:700}
+h2{font-size:clamp(20px,2.6vw,26px);font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0;max-width:68ch}
+.lead{color:var(--ink2);font-size:16px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header{display:grid;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts span{display:grid;gap:2px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--muted)}
+.facts span b{font-family:var(--f-mono);font-weight:500;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+nav.toc a:hover{border-color:var(--line);color:var(--ink)}
+nav.toc a.on{background:var(--ink);color:var(--panel)}
+section{scroll-margin-top:56px}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+/* model block */
+.model{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.model{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:1/1.02;max-width:100%;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;border-radius:10px}
+.lbl{background:color-mix(in srgb,var(--panel) 72%,transparent);padding:0 4px;border-radius:3px;position:absolute;transform:translate(-50%,-120%);font-size:12px;white-space:nowrap;pointer-events:none;color:var(--ink);text-shadow:0 0 3px var(--panel),0 0 3px var(--panel)}
+.lbl.r{transform:translate(10px,-50%)} .lbl.l{transform:translate(calc(-100% - 10px),-50%)} .lbl.b{transform:translate(-50%,40%)}
+.lbl.small{font-size:11px;color:var(--ink2)}
+.hud{position:absolute;left:12px;top:10px;font-size:12px;line-height:1.5;color:var(--ink2);pointer-events:none}
+.hud b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.hint{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--muted);pointer-events:none}
+.key3d{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.key3d summary{cursor:pointer;font-weight:500;color:var(--ink);font-size:12px}
+.key3d ul{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:3px}
+.key3d li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.key3d i{display:inline-block;flex:none}
+.key3d .k-ball{width:11px;height:11px;border-radius:50%;border:1px solid transparent}
+.key3d .k-line{width:16px;height:2px;border-radius:1px}
+.key3d .k-line.thick{height:4px}
+.key3d .k-line.dash{height:0;border-top:2px dashed currentColor}
+.key3d .k-arrow{width:16px;height:0;border-top:2px solid currentColor;position:relative}
+.key3d .k-arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:4px solid transparent;border-left:6px solid currentColor}
+.key3d .k-dot{width:8px;height:8px;border-radius:50%}
+.key3d .k-dot.sm{width:5px;height:5px}
+.key3d .k-sw{width:22px;height:8px;border-radius:2px}
+#labels[hidden]{display:none}
+@media (max-width:600px){.key3d{font-size:11px}.hud{font-size:11px}}
+.side{display:grid;gap:12px;align-content:start;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink2)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--L);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ro{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.ro .k{font-size:11px;color:var(--muted)}
+.ro .v{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.chartbox{padding:10px 12px 6px;min-width:0}
+.chartbox h3{font-size:13.5px;margin-bottom:2px}
+.chartbox .cap{font-size:12px;color:var(--muted);margin-bottom:4px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg.chart text{fill:var(--ink2);font-size:11.5px;font-family:var(--f-body)}
+svg.chart .axis line,svg.chart .axis path{stroke:var(--line)}
+svg.chart .grid line{stroke:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.legend i.dot{width:8px;height:8px;border-radius:50%}
+.note{font-size:12.5px;color:var(--ink2)}
+/* bands */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.band{padding:14px 14px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.band .tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:13px;font-weight:500}
+.band .tag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.band dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:12.5px}
+.band dt{color:var(--muted)} .band dd{margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.subs{grid-template-columns:minmax(0,1fr)}}
+/* comparison */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.card.ours{border:2px solid var(--hi)}
+.card svg{width:100%;height:auto;display:block}
+.card .what{font-size:12px;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;font-size:13px;display:grid;gap:2px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:12px}
+tr.ours td{font-weight:500;background:var(--soft)}
+.points{display:grid;gap:10px;counter-reset:n}
+.points li{list-style:none;padding:12px 14px;display:grid;gap:4px}
+.points li h3{font-size:15px}
+ol.talk{margin:0;padding-left:22px;display:grid;gap:8px;max-width:78ch}
+ol.talk li::marker{font-family:var(--f-mono);color:var(--muted)}
+.pad{padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+ol.tl li{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:baseline}
+ol.tl .yr{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+ol.tl li.us{font-weight:500}
+ol.tl li.us .yr{color:var(--ink)}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.stagecol{display:grid;gap:8px;align-content:start;min-width:0}
+.stagehold{min-width:0}
+.pipbar{display:none}
+.stage.pip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,46vw);aspect-ratio:1/1;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.stage.pip .key3d,.stage.pip .hint,.stage.pip #labels{display:none}
+.stage.pip .hud{font-size:11px}
+.stage.pip .pipbar{display:flex;gap:6px;align-items:center;position:absolute;left:8px;right:8px;bottom:8px;font-size:12px}
+.stage.pip .pipbar button{padding:2px 8px;font-size:12px}
+.stage.pip .pipbar a{color:var(--ink2);font-size:12px;margin-right:auto}
+.stage.pip #pipClose{margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.chip.good{color:var(--good)} .chip.warn{color:var(--warn)} .chip.bad{color:var(--bad)}
+.checks{display:grid;gap:0}
+.checks .row{display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1.25fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.checks .row:last-child{border-bottom:0}
+.checks .q{font-weight:500}
+.checks .a{color:var(--ink2)}
+@media (max-width:700px){.checks .row{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:48px}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--panel);font-family:var(--f-mono);font-size:12.5px;display:grid;place-items:center}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:900px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.herotext{display:grid;gap:12px;min-width:0}
+.herochart{margin:0;padding:12px 14px 8px;display:grid;gap:4px;min-width:0}
+.herochart figcaption{font-size:12.5px;color:var(--muted)}
+.figp{margin:0;padding:0;overflow:hidden;display:grid}
+.figp a{display:block;background:#fff;padding:10px}
+.figp img{display:block;width:100%;height:auto}
+.figp figcaption{padding:10px 14px 12px;font-size:13px;color:var(--ink2);line-height:1.7}
+.figp figcaption b{color:var(--ink)}
+.flow{--g:12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--g)}
+.flow .st{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px 10px;display:grid;gap:3px;align-content:start;color:inherit;text-decoration:none;min-width:0}
+.flow .st:hover{border-color:var(--ink2)}
+.flow .st:not(:last-child)::after{content:"";position:absolute;right:calc(var(--g) / -2 - 3px);top:50%;width:6px;height:6px;border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.flow .st i{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--panel);background:var(--ink);border-radius:999px;width:20px;height:20px;display:grid;place-items:center}
+.flow .st b{font-size:14px}
+.flow .st span{font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:860px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.flow .st:nth-child(4n)::after{display:none}}
+@media (max-width:560px){.flow{--g:8px}.flow .st{padding:7px 8px}.flow .st span{display:none}.flow .st b{font-size:13px}}
+.steps li{scroll-margin-top:84px}
+.figp.side{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}
+.figp.side img{max-height:440px;object-fit:contain}
+.figp.side figcaption{padding:16px 20px}
+@media (max-width:800px){.figp.side{grid-template-columns:minmax(0,1fr)}}
+.chip.na{color:var(--muted)}
+.tally{display:grid;gap:8px}
+.tally .bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.tally .bar div{display:grid;place-items:center;font-size:12.5px;color:var(--panel);font-weight:500;min-width:max-content;padding:0 6px}
+.nb{display:inline-block}
+.tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:20;max-width:260px}
+.err{padding:14px;border:1px solid var(--R);border-radius:8px;color:var(--ink)}
+footer{font-size:12px;color:var(--muted);display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="章节">
+  <a href="#background">背景</a><a href="#method">数据处理</a><a href="#model">3D 模型</a><a href="#bands">各波段</a><a href="#physics">物理检查</a><a href="#phase">相位图</a><a href="#compare">其他源</a><a href="#talk">讲解顺序</a><a href="guide.html" style="border:1px solid var(--line)">讲解说明 ↗</a>
+</nav>
+<header>
+  <div class="herogrid">
+  <div class="herotext">
+  <div class="eyebrow">异步极化星 · 相干射电爆发 · 报告演示</div>
+  <h1>IGR J19552+0044：<span class="nb">吸积白矮星的 3 GHz 爆发</span></h1>
+  <p class="lead">白矮星的自转比双星公转快 2.8%。2025 年 3 月 25 日，VLA 记录到一次 5 分钟的爆发，其圆偏振由 +67%（右旋）翻转为 −70%（左旋）。下面的 3D 模型、各波段数据和相位图出自同一套计算：拖动时间滑块，模型和光变曲线会一起移动。</p>
+  </div>
+  <figure class="panel herochart"><figcaption>2025 年 3 月 25 日的主爆发（VLA，3 GHz，10 秒一点）</figcaption><div id="chHero"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--ink2)"></i>总强度 I</span><span><i style="background:var(--R)"></i>右旋 V&gt;0</span><span><i style="background:var(--L)"></i>左旋 V&lt;0</span></div></figure>
+  </div>
+  <div class="facts">
+    <span>自转周期 <b>81.29 min</b></span><span>轨道周期 <b>83.60 min</b></span><span>拍周期 <b>2.04 d</b></span>
+    <span>距离 <b>166.5 pc</b></span><span>峰值光度 <b>3×10¹⁷ erg s⁻¹ Hz⁻¹</b></span><span>峰值处线偏振 <b>&lt;14%</b></span>
+  </div>
+</header>
+
+<div id="loadErr" class="err" hidden>数据文件没有加载成功。请刷新页面重试。</div>
+
+<section id="background">
+  <div class="sechead">
+    <div class="eyebrow">背景与领域现状</div>
+    <h2>为什么爆发的极化星值得关注</h2>
+  </div>
+  <div class="cols3">
+    <div class="panel pad"><h3>极化星</h3><p class="note">极化星是一类双星：磁场为 10–100 MG 的白矮星把低质量伴星的气体直接拉到自己的磁极上。在异步极化星中，白矮星的自转比轨道快或慢百分之几，因此它的磁层每隔一个拍周期扫过伴星一次，这里是 2.04 天。</p></div>
+    <div class="panel pad"><h3>作为对比：长周期射电暂现源</h3><p class="note">2022 年以来，射电巡天发现了一批每隔几分钟到几小时发出相干、高偏振脉冲的天体，称为长周期射电暂现源（LPT），其中几个是白矮星双星。它们的脉冲严格按周期重复。IGR J19552+0044 的爆发和它们一样亮，但严格的周期性还没有测出来，所以这里不把它归为 LPT。</p></div>
+    <div class="panel pad"><h3>问题</h3><p class="note">极化星会发出圆偏振的射电耀发。理论预言，吸积率高于某个临界值时，热等离子体会充满磁层并抑制相干辐射，所以射电明亮的白矮星大多应当是分离的。IGR J19552+0044 是一个已知的、正在吸积的异步极化星，它的爆发峰值超过 10¹⁷ erg s⁻¹ Hz⁻¹，自转和轨道周期都已测出。爆发是否严格按周期重复、跟哪个钟走，还要靠连续多圈的观测。</p></div>
+  </div>
+  <figure class="panel figp side"><a href="img/overview.webp" target="_blank" rel="noopener"><img src="img/overview.webp" width="1480" height="974" alt="IGR J19552+0044 系统示意" loading="lazy"></a>
+    <figcaption><b>这个系统长什么样。</b>白矮星（左下小球）从填满洛希瓣的伴星（右）吸积气体：气体沿弹道飞到接入点，再被磁场接住，沿绿色磁力线落向磁极。黄色星号是 3 GHz 脉泽源，彩色扇面是它的辐射束（蓝为左旋，橙为右旋），黑色箭头指向地球。画的是 3 月 25 日爆发最亮的时刻；伴星方位由模型推定，吸积帘只是示意。下面第 1 节可以转动这个模型。</figcaption></figure>
+  <div class="grid2">
+    <div class="panel pad">
+      <h3>领域的发展脉络</h3>
+      <ol class="tl">
+        <li><span class="yr">1982</span><span>AM Her，极化星的原型：4.9 GHz 上一次 10 分钟、圆偏振近 100% 的耀发，达到 ≈9×10¹⁶ erg s⁻¹ Hz⁻¹（Dulk et al. 1983）</span></li>
+        <li><span class="yr">2016</span><span>AR Sco，第一个白矮星脉冲星：每 2 分钟一个宽带脉冲（Marsh et al. 2016）</span></li>
+        <li><span class="yr">2022</span><span>GLEAM-X J1627−52，周期 18 分钟的射电暂现源，开启了这一类天体（Hurley-Walker et al. 2022）</span></li>
+        <li><span class="yr">2023</span><span>GPM J1839−10：周期 22 分钟、活跃超过 30 年的源（Hurley-Walker et al. 2023）</span></li>
+        <li><span class="yr">2024</span><span>GLEAM-X J0704−37：被认证为白矮星 + M 型矮星双星的 LPT（Hurley-Walker et al. 2024）</span></li>
+        <li><span class="yr">2025</span><span>ILT J1101+5521：脉冲周期等于 125.5 分钟的轨道周期（de Ruiter et al. 2025）；ASKAP J1832−0911 在射电和 X 射线都有脉冲（Wang et al. 2025）</span></li>
+        <li><span class="yr">2026</span><span>ASKAP J1745−5051 和 J1448−68：作为 LPT 的吸积激变变星（Rose et al. 2026；Mo et al. 2026）；理论：吸积率高于临界值时辐射应被抑制（Yang 2026）</span></li>
+        <li class="us"><span class="yr">2025–2026</span><span>本工作：IGR J19552+0044 在 2025 年 3 月 18 日、3 月 25 日和 9 月 24 日的 3 GHz 爆发，以及 2026 年 7 月 29 日的 0.9 GHz 爆发</span></li>
+      </ol>
+    </div>
+    <div class="panel pad">
+      <h3>领域现状</h3>
+      <ul class="plain">
+        <li><b>光学对应体。</b>两个 LPT 是分离的白矮星 + M 型矮星双星，脉冲周期等于轨道周期；两个是吸积的激变变星。其余大多数没有光学对应体。</li>
+        <li><b>模型。</b>多数模型利用白矮星磁层与双星轨道之间的相对运动，磁层与轨道并不共转（Qu &amp; Zhang 2025；Yang 2026；Zhong &amp; Most 2026；Horváth et al. 2026）。</li>
+        <li><b>待检验的预言。</b>吸积率高于临界值会抑制相干辐射，所以白矮星 LPT 应主要是分离的前极化星（Yang 2026）。</li>
+        <li><b>射电波段的极化星。</b>在射电探测到的磁性激变变星中，三分之二出现短暂、高圆偏振的辐射，强度为 10¹⁵–10¹⁶ erg s⁻¹ Hz⁻¹（Barrett et al. 2020；Ridder et al. 2026）。它们多久达到一次 10¹⁷ 以上的光度，此前没有测量过。</li>
+        <li><b>我们的普查。</b>对 500 pc 内全部 107 个磁性激变变星在 VLASS 中做强制测光：73 个系统的 235 次快照灵敏度低于 10¹⁷，这次爆发是唯一的探测。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel pad">
+    <h3>本工作的进展</h3>
+    <div class="cols3">
+      <div><div class="eyebrow">已有数据</div><ul class="plain">
+        <li>3 GHz：2025 年 3 月 18 日（20 分钟）和 3 月 25 日（88 分钟）的 VLA 跟踪观测；9 月 24 日 VLASS 的三次扫过</li>
+        <li>0.9 GHz：2019–2026 年的 39 次 ASKAP 快照和三次跟踪观测</li>
+        <li>10 GHz：VLA 2018 年和 2019 年各两段、共约 80 分钟的观测（已重新处理）</li>
+        <li>光学和红外：ZTF 2018–2026、TESS、NEOWISE、SPHEREx；X 射线吸积率来自 NuSTAR（Agarwal &amp; Rana 2026）</li>
+      </ul></div>
+      <div><div class="eyebrow">已确立</div><ul class="plain">
+        <li>爆发达到 3×10¹⁷ erg s⁻¹ Hz⁻¹，落在 ASKAP J1745−5051 的脉冲光度范围内</li>
+        <li>每次爆发内圆偏振都会反转；没有线偏振</li>
+        <li>每圈至多一次爆发；轨道相位在数日内保持不变</li>
+        <li>9 月的爆发发生在 ≈3×10⁻¹¹ M☉/yr，高于预言的抑制吸积率</li>
+      </ul></div>
+      <div><div class="eyebrow">未定，以及如何判定</div><ul class="plain">
+        <li>只有一对相邻爆发：跟踪三圈以上可以确定间隔（与白矮星相连则为 81.3 分钟，与吸积流相连则为 84 分钟）</li>
+        <li>尚无模型通过的检验：在其他拍相位上跟踪，可以看出每圈是否会出现第二次爆发</li>
+        <li>同时覆盖 0.7–4 GHz 的观测可以检验磁流管模型所要求的低频截止</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="sechead">
+    <div class="eyebrow">数据怎么处理</div>
+    <h2>从原始数据到一条光变曲线</h2>
+    <p class="note">所有射电数据都是公开档案里的原始数据，我们自己从头处理。下面按处理顺序说明，每一步做什么、为什么这么做。</p>
+  </div>
+  <nav class="flow" aria-label="数据处理的八个步骤">
+    <a class="st" href="#st1"><i>1</i><b>下载</b><span>档案里的原始可见度</span></a>
+    <a class="st" href="#st2"><i>2</i><b>定标</b><span>去掉仪器的影响</span></a>
+    <a class="st" href="#st3"><i>3</i><b>扣场源</b><span>减掉视场里别的源</span></a>
+    <a class="st" href="#st4"><i>4</i><b>光变曲线</b><span>对准这颗星，5–10 秒一点</span></a>
+    <a class="st" href="#st5"><i>5</i><b>判断真假</b><span>和空白位置的噪声比</span></a>
+    <a class="st" href="#st6"><i>6</i><b>换算相位</b><span>质心时间、自转和拍相位</span></a>
+    <a class="st" href="#st7"><i>7</i><b>其他量</b><span>线偏振、光度、吸积状态</span></a>
+    <a class="st" href="#st8"><i>8</i><b>比较模型</b><span>几何用测量值，只拟合辐射锥</span></a>
+  </nav>
+  <ol class="steps">
+    <li id="st1" class="panel pad"><h3>下载原始数据</h3><p class="note">VLA 和 VLASS 的原始观测从美国国立射电天文台（NRAO）档案下载，ASKAP 的从澳大利亚 CASDA 档案下载。下来的是「可见度」：每一对天线在每一时刻、每一频率上测到的信号，还没有成图。</p></li>
+    <li id="st2" class="panel pad"><h3>定标：去掉仪器的影响</h3><p class="note">用档案里附带的官方流水线定标表，改正每面天线的增益、频率响应和偏振泄漏，再剔除受干扰的数据。做完这一步，数据反映的就是天空本身的亮度。</p></li>
+    <li id="st3" class="panel pad"><h3>扣掉视场里的其他源</h3><p class="note">望远镜一次看到一大片天区，里面有很多别的射电源。先把整段观测成一幅深图，找出所有其他源，再从可见度里减掉它们，只留下目标附近的信号，避免别的源的起伏冒充爆发。</p></li>
+    <li id="st4" class="panel pad"><h3>对准目标，做成光变曲线</h3><p class="note">把指向对准 Gaia 测出的这颗星的位置（按自行推到观测当天），每 5–10 秒把所有天线对的数据平均一次，得到总强度 I 和圆偏振 V 随时间的变化。V 为正是右旋，为负是左旋。ASKAP 用的是线偏振馈源，V 由两个交叉项算出。</p></li>
+    <li id="st5" class="panel pad"><h3>判断信号是不是真的</h3><p class="note">同样的处理在目标周围 8–16 个空白位置各做一遍，那里的起伏就是噪声水平。目标位置的信号要明显超过所有空白位置，才算探测。ASKAP 的 39 份快照就是用这个办法一份份盲搜的，共用了 624 个空白对照位置。</p></li>
+    <li id="st6" class="panel pad"><h3>换算成相位</h3><p class="note">所有时刻先换成太阳系质心时间（扣掉地球绕太阳运动带来的几十秒光行时差），再用光学定出的自转周期 81.28881 分钟算自转相位，零点取光学亮度极大；拍相位由光学亮度随拍周期的变化来定。这样不同年份、不同望远镜的数据就能放到同一把尺子上比较。</p></li>
+    <li id="st7" class="panel pad"><h3>其他量</h3><p class="note">线偏振用全偏振定标后的 Q、U 给出上限；光度按距离 166.5 pc 从流量换算；吸积状态看 ZTF 的光学亮度，吸积率取自 NuSTAR 的结果。</p></li>
+    <li id="st8" class="panel pad"><h3>模型怎么用</h3><p class="note">模型的几何参数全部来自独立测量：磁场强度、磁轴倾角、轨道倾角、吸积流接入半径。只有辐射锥的形状对 3 月 25 日这一次爆发做了拟合。其他日期、其他频率和第二次爆发都是模型的预言，用来检验它。</p></li>
+  </ol>
+  <p class="note">两点说明：ASKAP 在 2021 年前后的圆偏振符号约定还没对齐，0.9 GHz 的事件不定左右旋；10 GHz 的 2018、2019 年数据已用同样的流程重新处理：一直是 0.1 mJy 左右的弱源，2019 年 3 月 5 日有一次 3 分钟的弱增亮。</p>
+</section>
+
+<section id="model">
+  <div class="sechead">
+    <div class="eyebrow">1 · 与数据联动的 3D 模型</div>
+    <h2>数据每圈只有一次爆发，模型预言有两次</h2>
+    <p class="note">粗棕线是与吸积流相连的偶极场线；从吸积流接入点到磁极的那一段携带吸积气体。电子回旋脉泽在这条线上的共振层发射，所以频率越高，来源越靠近白矮星。每个源向一个与场线近似垂直的薄锥内辐射（半张角 84°）。视线刚好在锥面之外时，我们看到右旋辐射（橙色）；视线穿过与磁场垂直的平面后，辐射变为左旋（蓝色）；视线进入锥内则没有辐射。在这个模型中，锥每圈扫过地球两次；第二次在 16:15 UT 附近，正是数据中没有出现的那次爆发。半透明的棕色面是吸积帘：源若贴在它朝轨道前进方向的一面，第二次扫过时视线正好穿过吸积帘，辐射被挡住；主爆发时视线不碰它（「吸积帘」按钮可以开关）。时间轴是 2025 年 3 月 25 日 88 分钟的 VLA 跟踪观测。</p>
+  </div>
+  <div class="model">
+    <div class="stagecol"><div class="stagehold" id="stagehold"><div class="panel stage" id="stage">
+      <canvas id="c3d" aria-label="IGR J19552+0044 的 3D 模型：白矮星、场线、各频率的发射点、发射锥和指向地球的方向"></canvas>
+      <div id="labels"></div>
+      <div class="hud" id="hud"></div>
+      <div class="hint">拖动可旋转</div>
+      <div class="pipbar"><button id="pipPlay" aria-label="播放或暂停">播放</button><a href="#model" id="pipBack">回到 3D 模型</a><button id="pipClose" aria-label="关闭小窗">×</button></div>
+      <details class="key3d" id="key3d" open>
+        <summary>图例</summary>
+        <ul>
+          <li><i class="k-ball" style="background:var(--soft);border-color:var(--ink2)"></i>白矮星（放大 ×4 绘制）</li>
+          <li><i class="k-ball" style="background:var(--matter);opacity:.55"></i>伴星，充满其洛希瓣</li>
+          <li><i class="k-line" style="background:var(--muted)"></i>轨道面内的洛希瓣</li>
+          <li><i class="k-line thick" style="background:var(--matter)"></i>吸积流和漏斗</li>
+          <li><i class="k-sw" style="background:var(--matter);opacity:.4"></i>半透明棕面：吸积帘（沿吸积流接住气体的磁力线）</li>
+          <li><i class="k-ball" style="background:transparent;border:2px solid var(--ink)"></i>黑色小圈：视线进入吸积帘处</li>
+          <li><i class="k-line" style="background:var(--ink2)"></i>经过吸积流接入点的场线</li>
+          <li><i class="k-line dash" style="color:var(--ink2)"></i>磁轴 · 灰线：自转轴</li>
+          <li><i class="k-arrow" style="color:var(--ink)"></i>指向地球的方向</li>
+          <li><i class="k-dot" style="background:var(--b09)"></i><i class="k-dot" style="background:var(--b3)"></i><i class="k-dot" style="background:var(--b10)"></i>发射源和共振曲线：0.9 · 2–4 · 10 GHz</li>
+          <li><i class="k-ball" style="background:transparent;border:2px solid var(--b3)"></i>圆环：所选频率的锥面</li>
+          <li><i class="k-dot sm" style="background:var(--b3)"></i>移动的点：射向地球的信号</li>
+          <li><i class="k-sw" style="background:linear-gradient(90deg,var(--L),var(--R))"></i>束流：左旋 · 右旋</li>
+        </ul>
+      </details>
+    </div></div>
+
+
+    </div>
+    <div class="side">
+      <div class="controls">
+        <button id="play" aria-pressed="true">暂停</button>
+        <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+        <select id="bandSel" aria-label="绘制发射锥的频率">
+          <option value="0.9">0.9 GHz 的锥</option><option value="2">2 GHz 的锥</option><option value="3.05" selected>3 GHz 的锥</option><option value="4">4 GHz 的锥</option><option value="10">10 GHz 的锥</option>
+        </select>
+        <button id="zin" aria-label="放大">+</button><button id="zout" aria-label="缩小">−</button><button id="lblBtn" aria-pressed="false">标签</button><button id="curBtn" aria-pressed="true">吸积帘</button>
+      </div>
+      <div class="controls">
+        <button data-jump="937.4">上一次爆发的结尾</button>
+        <button data-jump="975.0">预言的第二次爆发</button>
+        <button data-jump="1015.0">主爆发</button>
+      </div>
+      <input type="range" id="slider" min="0" max="570" value="0" aria-label="观测中的时间">
+      <div class="readout" id="readout"></div>
+      <div class="panel chartbox">
+        <h3>3 GHz 光变曲线：数据（点）与模型（线）</h3>
+        <div class="cap">2–4 GHz 平均，每点 10 秒；点击图面可跳到对应时刻；往下翻时 3D 模型会缩到右下角小窗</div>
+        <div id="chLC"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--ink2)"></i>Stokes I</span><span><i class="dot" style="background:var(--R)"></i>V &gt; 0，右旋</span><span><i class="dot" style="background:var(--L)"></i>V &lt; 0，左旋</span><span><i style="background:var(--ink)"></i>模型 I（实线）和 V（虚线）</span><span><i style="background:var(--muted)"></i>灰色点线：被吸积帘挡住的模型</span></div>
+      </div>
+      <div class="panel chartbox">
+        <h3>视线与场线的夹角 α</h3>
+        <div class="cap">每个频率一条线；只有 α 在 84°（锥面）到约 110° 之间时才能看到辐射</div>
+        <div id="chA"></div>
+        <div class="legend"><span><i style="background:var(--b09)"></i>0.9 GHz</span><span><i style="background:var(--b3)"></i>2–4 GHz</span><span><i style="background:var(--b10)"></i>10 GHz</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bands">
+  <div class="sechead">
+    <div class="eyebrow">2 · 各波段看到什么</div>
+    <h2>不同频率来自同一条场线上的不同高度</h2>
+    <p class="note">偶极场向白矮星方向增强，回旋频率为 ν = 2.8 MHz × B（B 以高斯计），所以 0.9 GHz 在较远处发射，10 GHz 在较近处发射。3D 视图中的彩色点标出各频率的发射位置；距离以双星间距 a 为单位。</p>
+  </div>
+  <div class="bands" id="bandCards"></div>
+  <div class="grid2">
+    <div class="panel chartbox">
+      <h3>主爆发在三个子带中的圆偏振</h3>
+      <div class="cap">点：数据；线：同一模型；短竖线：各模型曲线变号的位置。频率越高，反转和截止越晚：实测每 GHz 延迟 13–24 秒，模型为每 GHz 44 秒</div>
+      <div id="subs"></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>1.9–2.5 GHz</span><span><i style="background:var(--s2)"></i>2.5–3.1 GHz</span><span><i style="background:var(--s3)"></i>3.1–3.7 GHz</span></div>
+    </div>
+    <div class="panel chartbox">
+      <h3>场线上哪里发射哪个频率</h3>
+      <div class="cap">沿吸积流接入的场线的回旋频率。实线：16 MG 极区磁场；虚线：10 MG 和 31 MG；点线：16 MG 的二次谐波</div>
+      <div id="chFR"></div>
+      <div class="legend"><span><i style="background:var(--b09)"></i>0.9 GHz 波段</span><span><i style="background:var(--b3)"></i>2–4 GHz 波段</span><span><i style="background:var(--b10)"></i>8–12 GHz 波段</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel chartbox">
+      <h3>模型：各波段在这段观测中应收到的信号</h3>
+      <div class="cap">把 2–4 GHz 拟合得到的束流用于 0.9 GHz 和 10 GHz 的源；只看时间和形状，每条曲线按各自最大值归一。点击可移动右下角小窗里的 3D 模型</div>
+      <div id="chPred"></div>
+      <div class="legend"><span><i style="background:var(--b09)"></i>0.9 GHz</span><span><i style="background:var(--b3)"></i>3 GHz</span><span><i style="background:var(--b10)"></i>10 GHz</span></div>
+    </div>
+    <div class="panel pad">
+      <h3>如何读各波段</h3>
+      <ul class="plain">
+        <li>频率较低的辐射来自较远处，所以在这个模型中它们更早扫过地球：0.9 GHz 比 3 GHz 提前约两分钟，10 GHz 比它落后约两分钟。</li>
+        <li>磁流管模型有一个低频截止：越过吸积流接入点后，场线上没有吸积气体，那里的回旋频率是 0.7–1.0 GHz。2026 年 0.9 GHz 的爆发正处在这个极限上。</li>
+        <li>2018 年和 2019 年约 80 分钟的 10 GHz 数据里，源一直在（2018 年约 0.08 mJy，2019 年约 0.13 mJy）；2019 年 3 月 5 日 18:17–18:20 UT 有一次 3 分钟增亮，比同一扫描其他时段高 0.08 mJy，V 偏负，只算提示。在这个模型中，10 GHz 的源位于 0.27 a 处。</li>
+        <li>三次 ASKAP 事件没有与 3 GHz 同时观测，所以这张图中的提前和落后尚未经过检验。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="physics">
+  <div class="sechead">
+    <div class="eyebrow">3 · 物理检查</div>
+    <h2>哪些成立，哪些是假设，哪些不符</h2>
+    <p class="note">每一行给出 3D 模型图景的一项物理要求，以及它与测量结果的对照。</p>
+  </div>
+  <div class="tally">
+    <div class="bar" role="img" aria-label="12 项检查：5 项成立，2 项是假设，4 项不符，1 项待定">
+      <div style="flex:5;background:var(--good)">成立 5</div><div style="flex:2;background:var(--warn)">假设 2</div><div style="flex:4;background:var(--bad)">不符 4</div><div style="flex:1;background:var(--muted)">待定 1</div>
+    </div>
+    <p class="note">成立的五条讲的是辐射机制和这次爆发：亮温度、频率对应的位置、旋向翻转、时长和能量来源。不符的四条都来自没有拟合过的数据：第二次爆发、爆发间隔、频率延迟的大小和其他日期。</p>
+  </div>
+  <div class="panel pad checks">
+    <div class="row"><span><span class="chip good">✓ 成立</span></span><span class="q">辐射是相干的</span><span class="a">对于 1.3 a 以内的源，10 mJy 峰值处的亮温度超过 10¹² K，远高于非相干回旋同步辐射所能给出的值（≲10¹⁰ K）。</span></div>
+    <div class="row"><span><span class="chip good">✓ 成立</span></span><span class="q">频率决定磁场，磁场决定位置</span><span class="a">ν = 2.8 MHz × B：0.9、3 和 10 GHz 分别需要 0.32、1.07 和 3.6 kG。16 MG 的偶极场在 0.56、0.39 和 0.27 a 处达到这些值，都在白矮星的洛希瓣之内（L1 在 0.70 a）。</span></div>
+    <div class="row"><span><span class="chip good">✓ 成立</span></span><span class="q">视线与磁场垂直处旋向翻转</span><span class="a">非寻常模（X 模）脉泽辐射在磁场指向观测者处为右旋，背离观测者处为左旋。拟合得到的变号位置在 α = 91.5°，接近 90°。</span></div>
+    <div class="row"><span><span class="chip good">✓ 成立</span></span><span class="q">爆发时长 = 束宽 ÷ 扫过速率</span><span class="a">视线每分钟扫过源 4.0°。5.2 分钟的爆发跨越 21°，2° 的锥面约半分钟扫完，与 40 秒的截止一致。</span></div>
+    <div class="row"><span><span class="chip good">✓ 成立</span></span><span class="q">吸积能够供给爆发</span><span class="a">峰值各向同性射电输出约为 10²⁷ erg s⁻¹，只占 3×10⁻¹¹ M☉/yr 时吸积功率的一小部分；仅靠伴星上的单极感应则差 20–240 倍。</span></div>
+    <div class="row"><span><span class="chip warn">~ 假设</span></span><span class="q">脉泽需要稀薄的等离子体</span><span class="a">只有等离子体频率低于回旋频率时才能工作：在 0.9、3 和 10 GHz，n<sub>e</sub> 要分别低于 1×10¹⁰、1×10¹¹ 和 1×10¹² cm⁻³。漏斗和吸积流更致密（10⁹–10¹³），所以源必须位于气流边缘的稀薄场线上。3D 模型把它画在漏斗所在的场线上。</span></div>
+    <div class="row"><span><span class="chip warn">~ 假设</span></span><span class="q">几何</span><span class="a">位于中心的 16 MG 偶极场（允许 10–31 MG），倾角 38.4°，轨道倾角 65°，吸积流接入半径 0.55 a，基频辐射。束流形状（锥角、锥面、裙部）只用 3 月 25 日的爆发拟合。</span></div>
+    <div class="row"><span><span class="chip bad">✕ 不符</span></span><span class="q">相隔半圈的第二次爆发</span><span class="a">锥在 16:15 UT 附近再次扫过地球，预言强度 4–8 mJy；数据的上限是 0.4 mJy。源若贴在吸积帘朝轨道前进方向的一面外 0.01–0.03 a，这次的视线整段穿过吸积帘，爆发被挡住（第 1 节 3D 图）。</span></div>
+    <div class="row"><span><span class="chip bad">✕ 不符</span></span><span class="q">相邻爆发的间隔</span><span class="a">与吸积流相连的源每 84 分钟重复一次；实测间隔为 81.7 ± 0.2 分钟。</span></div>
+    <div class="row"><span><span class="chip bad">✕ 不符</span></span><span class="q">频率延迟的大小</span><span class="a">模型给出每 GHz 34–67 秒；数据给出每 GHz 13–24 秒，方向一致。</span></div>
+    <div class="row"><span><span class="chip bad">✕ 不符</span></span><span class="q">其他日期</span><span class="a">模型无法再现 3 月 18 日的偏振；9 月的反转，模型放在自转相位 0.55，观测为 0.47（第 4 节右图）。</span></div>
+    <div class="row"><span><span class="chip na">? 待定</span></span><span class="q">论文中讨论的出路</span><span class="a">第二次扫过被致密的吸积帘挡住，几何上成立（见第一条不符）；源可能位于伴星上，但其光度是 WW PsA 的 100 倍，间隔还需要 2 分钟的离散；或者发射场线在一圈内随白矮星转动。</span></div>
+  </div>
+</section>
+
+<section id="phase">
+  <div class="sechead">
+    <div class="eyebrow">4 · 相位图</div>
+    <h2>把每个射电历元放到同一自转相位上</h2>
+    <p class="note">横轴是白矮星的自转相位（0 = 光学极大）。最上一行是 TESS 的光学自转轮廓。虚线标出 3D 模型当前时刻的自转相位，播放时会移动。爆发所在的相位随日期变化，因为它跟随拍相位（见右图）。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel chartbox">
+      <h3>各历元的光变曲线随自转相位的变化</h3>
+      <div class="cap">每行都有自己的纵轴（单位标在最左边：射电为 mJy，10 GHz 为 μJy，光学为相对流量）；最左侧色条表示波段（品红为光学，绿为 3 GHz，紫为 0.9 GHz，黄为 10 GHz）。点：圆偏振 V（橙色 V &gt; 0，蓝色 V &lt; 0）；灰线：总强度 I。0.9 GHz 各行按我们归算出的 V 符号直接画：2021 年后 ASKAP 的符号约定与 2019 年还没对上，这几行不标左右旋</div>
+      <div id="stack"></div>
+    </div>
+    <div class="panel chartbox">
+      <h3>反转出现的位置：自转相位对拍相位</h3>
+      <div class="cap">三次 3 GHz 反转落在同一条对角线上：轨道相位固定，自转相位随拍相位移动</div>
+      <div id="chRev"></div>
+      <div class="legend"><span><i class="dot" style="background:var(--b3)"></i>3 GHz 反转</span><span><i class="dot" style="background:var(--b09)"></i>0.9 GHz 爆发起始（2026）</span><span><i style="background:var(--ink2)"></i>固定的轨道相位（虚线）</span><span><i class="dot" style="background:var(--ink)"></i>磁流管模型：视线与磁场垂直（实心为右旋变左旋，空心为左旋变右旋）</span></div>
+      <p class="note">3 月 18 日、3 月 25 日和 9 月 24 日的轨道相位在 0.1 周以内一致。2026 年 0.9 GHz 事件的起始点与 3 月 25 日相差 +0.20 ± 0.15 周，考虑到频率不同，两者是一致的。</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sechead">
+    <div class="eyebrow">5 · 其他源</div>
+    <h2>与白矮星有关的射电周期源</h2>
+    <p class="note">四幅示意图依据各篇论文的描述重新绘制，与原图不同。数字取自各卡片所引的论文。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel chartbox">
+      <h3>峰值光度与周期的关系</h3>
+      <div class="cap">LPT：脉冲周期；其他：白矮星自转周期；距离约束较差的源采用文献中假定的值</div>
+      <div id="chLP"></div>
+      <div class="legend"><span><i class="dot" style="background:var(--ink)"></i>IGR J19552+0044</span><span><i class="dot" style="background:var(--b09)"></i>长周期射电暂现源</span><span><i class="dot" style="background:var(--b10)"></i>白矮星脉冲星</span><span><i class="dot" style="background:var(--b3)"></i>极化星和其他磁性激变变星</span></div>
+    </div>
+    <div class="panel" style="padding:14px;display:grid;gap:10px;align-content:start">
+      <h3>突出之处</h3>
+      <ul class="note" style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li>IGR J19552+0044 的射电亮度比普通极化星高一到两个数量级，落在 ASKAP J1745−5051 的 62 个脉冲的光度范围内。</li>
+        <li>分离的白矮星 + M 型矮星系统（ILT J1101、GLEAM-X J0704）以轨道周期脉冲，频率 144–200 MHz，峰值 L<sub>ν</sub> 比 IGR J19552+0044 高约两个数量级。</li>
+        <li>白矮星脉冲星（AR Sco、J1912）的自转周期为几分钟，发出宽带同步辐射。</li>
+        <li>位于银河系深处的明亮 LPT 大多没有光学对应体，所以它们周期的来源尚无定论。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="panel tablewrap">
+    <table>
+      <thead><tr><th>源</th><th>系统</th><th>射电周期</th><th>与轨道的关系</th><th>频率</th><th>偏振</th><th>吸积</th><th>文献</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>IGR J19552+0044</td><td>异步极化星：自转 81.29 min，轨道 83.60 min</td><td>每个自转周期至多一次爆发；相邻爆发相隔 81.7 min</td><td>数日内轨道相位在 0.1 周以内不变，自转相位移动半周</td><td>0.9 和 3 GHz 爆发；10 GHz 有弱源和一次 3 分钟增亮</td><td>一次爆发内圆偏振 +67% → −70%；线偏振 &lt;14%</td><td>有，爆发时 ≈3×10⁻¹¹ M☉/yr</td><td>本工作</td></tr>
+        <tr><td>ASKAP J1745−5051</td><td>吸积的极化星</td><td>80.7 min</td><td>接近轨道周期；X 射线周期 81.1 min</td><td>0.9–1.4 GHz</td><td>椭圆偏振：线偏振 23–97%，圆偏振 0–56%</td><td>有（X 射线）</td><td>Rose et al. 2026</td></tr>
+        <tr><td>ILT J1101+5521</td><td>白矮星 + M4.5 型矮星，分离</td><td>125.5 min</td><td>等于轨道周期</td><td>144 MHz</td><td>线偏振 51%，圆偏振 &lt;1.6%</td><td>无</td><td>de Ruiter et al. 2025</td></tr>
+        <tr><td>GLEAM-X J0704−37</td><td>白矮星 + M 型矮星，分离</td><td>2.9 h</td><td>等于轨道周期</td><td>~200 MHz</td><td>线偏振 20–50%，圆偏振 10–30%</td><td>无</td><td>Hurley-Walker et al. 2024</td></tr>
+        <tr><td>AR Sco</td><td>白矮星脉冲星 + M 型矮星</td><td>1.97 min（拍）</td><td>3.56 h 的轨道周期调制流量</td><td>宽带，射电到 X 射线</td><td>射电：弱线偏振，圆偏振最高约 30%</td><td>无</td><td>Marsh et al. 2016</td></tr>
+        <tr><td>AM Her（1982 年耀发）</td><td>同步极化星</td><td>一次 10 分钟的耀发</td><td>—</td><td>4.9 GHz</td><td>圆偏振近 100%</td><td>有</td><td>Dulk et al. 1983</td></tr>
+        <tr><td>WW PsA</td><td>M4 型矮星</td><td>一次 2.6 小时的爆发</td><td>—</td><td>射电</td><td>爆发中途由右旋变左旋；无线偏振</td><td>—</td><td>Mitchell-Bolton et al. 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sechead" style="margin-top:6px"><h2>IGR J19552+0044 的独特之处</h2></div>
+  <ul class="points" style="margin:0;padding:0">
+    <li class="panel"><h3>两个周期都已测出</h3><p class="note">光学数据给出自转（81.29 min）、轨道（83.60 min）和拍（2.04 d）周期，所以每次射电爆发都能放到白矮星与伴星的几何构型中。多数 LPT 只有一个射电周期，它是自转还是轨道周期尚无定论。</p></li>
+    <li class="panel"><h3>一次爆发内圆偏振翻转，没有线偏振</h3><p class="note">视线穿过与磁场垂直的平面时，圆偏振从 +67% 变为 −70%，峰值处线偏振低于 14%。ASKAP J1745−5051 的脉冲线偏振为 23–97%，Rose et al. 把它归因于相对论电子；IGR J19552+0044 的爆发没有这样的成分。</p></li>
+    <li class="panel"><h3>爆发跟随轨道</h3><p class="note">每个自转周期至多一次爆发。数日内三次反转的轨道相位保持在 0.1 周以内，自转相位却移动了半周，固定在白矮星上的场线做不到这一点。</p></li>
+    <li class="panel"><h3>强吸积期间的爆发</h3><p class="note">2025 年 9 月的爆发出现在 2018 年以来光学最亮的状态，吸积率约 3×10⁻¹¹ M☉/yr，高于预言会抑制相干辐射的速率。这样明亮的相干爆发与持续吸积同时存在。</p></li>
+    <li class="panel"><h3>可以检验的模型</h3><p class="note">与吸积流相连的场线上的脉泽，符合反转的自转相位和频率延迟的符号。它同时预言相隔半圈的第二次爆发和 84 分钟的间隔；数据中没有第二次爆发，间隔是 81.7 分钟。关于磁场对称的辐射在两处都被排除。</p></li>
+  </ul>
+</section>
+
+<section id="talk">
+  <div class="sechead"><div class="eyebrow">6 · 讲解顺序</div><h2>建议的讲解顺序</h2></div>
+  <ol class="talk">
+    <li><b>背景。</b>极化星会发出圆偏振的射电耀发，理论预言强吸积会抑制相干辐射。长周期射电暂现源只作对比，不把这颗源称为 LPT。（背景一节；第 5 节的光度–周期图）</li>
+    <li><b>发现。</b>2025 年 9 月，VLASS 捕捉到这个已知异步极化星的一次 3 GHz 爆发，6.6 分钟内由左旋变为右旋。3 月 25 日的 VLA 存档观测包含一次完整的爆发。（第 1 节，光变曲线）</li>
+    <li><b>主爆发。</b>持续 5 分钟，峰值 10 mJy，圆偏振 +67% → −70%，没有线偏振；上一次爆发的尾部在 81.7 分钟前结束。点击「主爆发」，跟随视线穿过锥。</li>
+    <li><b>3D 模型。</b>棕色场线与吸积流相连；3 GHz 的源在 0.39 a 处；薄锥与场线近似垂直。视线起初在锥外（右旋，较弱），穿过垂直平面后变为左旋，沿锥面最亮，进入锥内后辐射停止。</li>
+    <li><b>模型不符之处。</b>点击「预言的第二次爆发」：模型预期 16:15 有另一次爆发，数据中没有，那次的视线正好穿过吸积帘；模型间隔为 84 分钟，实测为 81.7 分钟。关于磁场对称的辐射被排除。</li>
+    <li><b>其他波段和物理检查。</b>第 2、3 节。0.9 GHz 来自较远处（ASKAP 在 2019、2023 和 2026 年看到事件）；10 GHz 来自较近处（0.1 mJy 左右的弱源，2019 年有一次 3 分钟增亮）。在各子带中，频率越高到得越晚，方向与模型预言一致，延迟较小。</li>
+    <li><b>相位规律。</b>第 4 节：爆发的自转相位随日期变化，三次反转却落在同一条固定轨道相位的线上。</li>
+    <li><b>对比。</b>第 5 节：与 ASKAP J1745−5051 一样明亮，偏振却很不同；两个周期都已测出，爆发发生在吸积期间，模型可以检验。</li>
+    <li><b>下一步。</b>在 3 GHz 连续监测数个自转周期，可以确定间隔，判明是否存在第二次爆发，并覆盖拍相位。</li>
+  </ol>
+</section>
+
+<footer>
+  <div>3D 几何：极区磁场 16 MG，磁倾角 38.4°，轨道倾角 65°，吸积流接入半径 0.55 a，拍相位 0.47，均来自独立测量；锥只用 3 月 25 日 2–4 GHz 的动态谱拟合。白矮星按 4 倍大小绘制。质量比为 0.13 时，伴星充满其洛希瓣，吸积流是从 L1 出发的弹道轨迹。</div>
+  <div>数据：VLA 25A-404、VLASS 4.1、ASKAP（来自 CASDA 的公开可见度）、TESS Sector 81。2021 年后 ASKAP Stokes V 的符号约定尚未与 2019 年对应起来；各历元按我们归算出的符号直接画。2018 年和 2019 年的 10 GHz 观测已重新处理（视场里其他源影响最短的四分之一基线，平均流量不用这部分基线）。</div>
+</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.hidden=true}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const hm=m=>{const s=Math.round(m*60);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const BANDS=['0.9','2','3.05','4','10'], BCOL={'0.9':'--b09','2':'--b3','3.05':'--b3','4':'--b3','10':'--b10'};
+const BNAME={'0.9':'0.9 GHz','2':'2 GHz','3.05':'3 GHz','4':'4 GHz','10':'10 GHz'};
+const BAND3=['0.9','3.05','10'];
+const ZH=[['TESS optical (spin modulation)','TESS 光学（自转调制）'],['(rotation 1)','（第 1 圈）'],['(rotation 2)','（第 2 圈）'],[' beat phase ',' 拍相位 '],['88 min track with two bursts','88 分钟连续观测，含两次爆发'],['20 min track that opens on the tail of a burst','20 分钟，开头是一次爆发的尾巴'],['three survey passes; left- to right-handed within 6.6 min','巡天三次扫过，6.6 分钟内左旋变右旋'],['VAST snapshot, the cataloged detection (69% circular)','VAST 快照，星表记录的那次（圆偏振 69%）'],['2 h track; an event of at least 16 min in the second rotation','2 小时跟踪，第二圈有至少 16 分钟的事件'],['burst in the final 105 s of the snapshot (new, from the blind search)','快照最后 105 秒出现爆发（盲搜新发现）'],['faint steady emission','稳定的弱辐射'],['brightening at 18:17-18:20 UT, 0.08 mJy above the rest of the scan','18:17–18:20 UT 增亮，比同一扫描其他时段高 0.08 mJy'],['first scan higher on short baselines (not attributed to the source)','第一个扫描在短基线上偏高（不归到源上）'],['faint emission, no brightening','弱辐射，无增亮']];
+function zh(s){if(s==null)return s;s=String(s);ZH.forEach(([a,b])=>{s=s.split(a).join(b)});return s}
+
+/* ---------- small SVG chart helper (one scale per axis, ticks from the same scale) ---------- */
+function chart(host,{W=560,H=200,m={l:44,r:12,t:10,b:30},x,y,xt,yt,xf=v=>v,yf=v=>v,xl='',yl='',logx=false,logy=false}){
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart',role:'img'},host);
+  const tx=logx?v=>Math.log10(v):v=>v, ty=logy?v=>Math.log10(v):v=>v;
+  const X=v=>m.l+(tx(v)-tx(x[0]))/(tx(x[1])-tx(x[0]))*(W-m.l-m.r), Y=v=>H-m.b-(ty(v)-ty(y[0]))/(ty(y[1])-ty(y[0]))*(H-m.t-m.b);
+  const g=el('g',{class:'grid'},svg), a=el('g',{class:'axis'},svg);
+  (yt||[]).forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v)},g);const t=el('text',{x:m.l-6,y:Y(v)+3.5,'text-anchor':'end'},a);t.textContent=yf(v)});
+  (xt||[]).forEach(v=>{const t=el('text',{x:X(v),y:H-m.b+15,'text-anchor':'middle'},a);t.textContent=xf(v);el('line',{x1:X(v),x2:X(v),y1:H-m.b,y2:H-m.b+4},a)});
+  el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b},a);
+  if(xl){const t=el('text',{x:(m.l+W-m.r)/2,y:H-2,'text-anchor':'middle'},a);t.textContent=xl}
+  if(yl){const t=el('text',{x:10,y:(m.t+H-m.b)/2,'text-anchor':'middle',transform:`rotate(-90 10 ${(m.t+H-m.b)/2})`},a);t.textContent=yl}
+  const plot=el('g',{},svg);
+  return {svg,X,Y,W,H,m,plot,inv:px=>{const f=(px-m.l)/(W-m.l-m.r);return logx?10**(tx(x[0])+f*(tx(x[1])-tx(x[0]))):x[0]+f*(x[1]-x[0])}};
+}
+function path(c,xs,ys,attrs){let d='',pen=false;for(let i=0;i<xs.length;i++){const v=ys[i];if(v==null||!isFinite(v)){pen=false;continue}d+=(pen?'L':'M')+c.X(xs[i]).toFixed(1)+','+c.Y(v).toFixed(1);pen=true}return el('path',Object.assign({d,fill:'none'},attrs),c.plot)}
+function svgPoint(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+const clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+let D,N,fi=0,playing=true,band='3.05',lastT=0,acc=0;
+fetch('demo_data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;N=d.geo.t_min.length;init()}).catch(()=>{$('#loadErr').hidden=false});
+
+function init(){
+  $('#slider').max=N-1;
+  REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  build3D(); buildHero(); buildLC(); buildAlpha(); buildBandCards(); buildSubs(); buildFR(); buildPred(); buildStack(); buildRev(); buildLP(); buildCards();
+  $('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'暂停':'播放';$('#play').setAttribute('aria-pressed',playing)};
+  $('#slider').oninput=e=>{setFrame(+e.target.value)};
+  $('#bandSel').onchange=e=>{band=e.target.value;rebuildFan();setFrame(fi)};
+  document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=+b.dataset.jump;setFrame(nearest(t));});
+  if(REDUCED){playing=false;$('#play').textContent='播放';$('#play').setAttribute('aria-pressed',false)}
+  setFrame(nearest(1015.0));
+  tocSpy();
+  (function(){const st=$('#stage'),hold=$('#stagehold'),sec=$('#model');let closed=false,inView=true;
+    const apply=()=>{const pip=!inView&&!closed&&!!D;if(pip===st.classList.contains('pip'))return;
+      if(pip){hold.style.height=hold.getBoundingClientRect().height+'px';st.classList.add('pip')}else{st.classList.remove('pip');hold.style.height=''}};
+    let tick=false;const check=()=>{tick=false;const r=sec.getBoundingClientRect();const past=r.bottom<60;if(!past&&r.top<innerHeight)closed=false;inView=!past;apply()};addEventListener('scroll',()=>{if(!tick){tick=true;setTimeout(check,60)}},{passive:true});addEventListener('resize',check);check();
+    $('#pipClose').onclick=()=>{closed=true;apply()};
+    $('#pipPlay').onclick=()=>$('#play').click();
+    const sync=()=>{$('#pipPlay').textContent=playing?'暂停':'播放'};$('#play').addEventListener('click',()=>setTimeout(sync,0));sync();
+  })();
+  requestAnimationFrame(loop);
+  new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
+}
+function tocSpy(){const links=[...document.querySelectorAll('#toc a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
+function nearest(t){const a=D.geo.t_min;let b=0;for(let i=1;i<a.length;i++)if(Math.abs(a[i]-t)<Math.abs(a[b]-t))b=i;return b}
+function loop(ts){const dt=Math.min(0.1,(ts-lastT)/1000||0);lastT=ts;
+  if(playing){acc+=dt*12*(+$('#speed').value);let moved=false;while(acc>=1){acc-=1;fi=(fi+1)%N;moved=true}if(moved)setFrame(fi,true)}
+  render3D();requestAnimationFrame(loop)}
+
+/* ---------- 3D ---------- */
+let R3,scene,cam,ctrl,wd,spinAx,magAx,famLines=[],thrTube,thrFar,srcM={},fan,fanGeo,earthArrow,losLine,donor,stream,pierce,labels={},binG,rocheL=[],resL={},rings={},pulses={},REDUCED=false,curtain,curtainEdge,blockM,showCurtain=true;
+const V3=(a)=>new THREE.Vector3(a[0],a[1],a[2]);
+const EN=4; // white dwarf drawn this many times larger
+function col(n){return new THREE.Color(css(n))}
+function build3D(){
+  const cv=$('#c3d'), st=$('#stage');
+  R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); R3.setPixelRatio(Math.min(2,devicePixelRatio));
+  scene=new THREE.Scene(); cam=new THREE.PerspectiveCamera(35,1,0.01,50);
+  cam.up.set(0,0,1); cam.position.set(2.4,-3.25,1.8);
+  ctrl=new THREE.OrbitControls(cam,cv); ctrl.target.set(0,0,0.02); ctrl.enableDamping=true; ctrl.enableZoom=false; ctrl.update();
+  const zoom=f=>{cam.position.sub(ctrl.target).multiplyScalar(f).add(ctrl.target)};$('#zin').onclick=()=>zoom(0.82);$('#zout').onclick=()=>zoom(1.22);
+  const ro=new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;const k=$('#key3d');const shift=k&&k.open&&w>420;cam.setViewOffset(w,h,shift?-0.04*w:0,shift?0.13*h:0,w,h);cam.updateProjectionMatrix()});ro.observe(st);
+  $('#key3d').addEventListener('toggle',()=>{const w=st.clientWidth,h=st.clientHeight;const shift=$('#key3d').open&&w>420;cam.setViewOffset(w,h,shift?-0.04*w:0,shift?0.13*h:0,w,h);cam.updateProjectionMatrix()});
+  const g=D.geo,B=D.binary;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x888888,0.75));const sun=new THREE.DirectionalLight(0xffffff,0.65);sun.position.set(1.5,-2.5,2.5);scene.add(sun);
+  wd=new THREE.Mesh(new THREE.SphereGeometry(g.rwd_over_a*EN,40,30),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x9fb7ff,emissiveIntensity:0.35,roughness:0.5}));scene.add(wd);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.25,96),new THREE.MeshBasicMaterial({color:0x8899aa,transparent:true,opacity:0.06,side:THREE.DoubleSide,depthWrite:false}));scene.add(disc);
+  const ln=(pts,c,dash,parent)=>{const geo=new THREE.BufferGeometry().setFromPoints(pts);const m=dash?new THREE.LineDashedMaterial({color:c,dashSize:0.025,gapSize:0.018}):new THREE.LineBasicMaterial({color:c});const l=new THREE.Line(geo,m);if(dash)l.computeLineDistances();(parent||scene).add(l);return l};
+  spinAx=ln([new THREE.Vector3(0,0,-0.45),new THREE.Vector3(0,0,0.55)],0x888888);
+  magAx=ln([new THREE.Vector3(),new THREE.Vector3()],0xeb6834,true);
+  for(let k=0;k<8;k++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(81*3),3));const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x999999,transparent:true,opacity:0.28}));scene.add(l);famLines.push(l)}
+  thrFar=new THREE.Line(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(161*3),3)),new THREE.LineBasicMaterial({color:0x555555}));scene.add(thrFar);
+  // binary frame: donor filling its Roche lobe, Roche lobes in the orbital plane, ballistic stream from L1
+  binG=new THREE.Group();scene.add(binG);
+  donor=new THREE.Mesh(new THREE.SphereGeometry(B.donor_RL_over_a,48,32),new THREE.MeshStandardMaterial({color:0xa8674c,roughness:0.85,transparent:true,opacity:0.85}));donor.position.set(1,0,0);binG.add(donor);
+  rocheL=B.roche.map(seg=>{const l=ln(seg.map(p=>new THREE.Vector3(p[0],p[1],0)),0x999999,false,binG);l.material.transparent=true;l.material.opacity=0.7;return l});
+  stream=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(B.stream.map(p=>new THREE.Vector3(p[0],p[1],0))),60,0.007,6,false),new THREE.MeshBasicMaterial({color:0xa8674c}));binG.add(stream);
+  BANDS.forEach(b=>{const s=new THREE.Mesh(new THREE.SphereGeometry(b==='2'||b==='4'?0.009:0.015,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(s);srcM[b]=s});
+  // per band: resonance contour in the meridian plane of the threaded line, cone-wall ring, signal dots toward Earth
+  const TH=g.beam.TH*Math.PI/180;
+  BAND3.forEach(b=>{
+    const rl=new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(240*3),3)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.55}));scene.add(rl);resL[b]=rl;
+    const pts=[];for(let k=0;k<96;k++){const q=k/96*2*Math.PI;pts.push(new THREE.Vector3(Math.sin(TH)*Math.cos(q),Math.sin(TH)*Math.sin(q),Math.cos(TH)))}
+    const rg=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff}));rg.scale.setScalar(FAN_R);scene.add(rg);rings[b]=rg;
+    pulses[b]=[];for(let k=0;k<5;k++){const sp=new THREE.Mesh(new THREE.SphereGeometry(0.011,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(sp);pulses[b].push(sp)}
+  });
+  const n=V3(g.los);earthArrow=new THREE.ArrowHelper(n,new THREE.Vector3(0,0,0),1.12,0x333333,0.07,0.04);scene.add(earthArrow);
+  losLine=ln([new THREE.Vector3(),new THREE.Vector3()],0x333333,true);
+  pierce=new THREE.Mesh(new THREE.SphereGeometry(0.012,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(pierce);
+  // accretion curtain: field lines threaded along the stream from L1 to the threading point, followed to the white dwarf (filled in update3D)
+  {const NS=B.stream.length,NL=g.curtain.n_lat;const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NS*NL*3),3));
+   const idx=[];for(let j=0;j<NS-1;j++)for(let k=0;k<NL-1;k++){const a=j*NL+k,b2=a+NL;idx.push(a,b2,a+1,b2,b2+1,a+1)}cg.setIndex(idx);
+   curtain=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:0xa8674c,transparent:true,opacity:0.4,side:THREE.DoubleSide,depthWrite:false}));scene.add(curtain);
+   curtainEdge=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(11*(NL-1)*6),3)),new THREE.LineBasicMaterial({color:0xa8674c,transparent:true,opacity:0.85}));scene.add(curtainEdge);
+   blockM=new THREE.Mesh(new THREE.TorusGeometry(0.02,0.005,8,28),new THREE.MeshBasicMaterial({color:0x333333}));blockM.visible=false;scene.add(blockM)}
+  $('#curBtn').onclick=()=>{showCurtain=!showCurtain;$('#curBtn').setAttribute('aria-pressed',showCurtain);update3D();buildLC()};
+  const lab=$('#labels');
+  [['wd','白矮星（×4）',''],['donor','伴星','small'],['str','吸积流','small b'],['earth','指向地球',''],['spin','自转轴','small'],['mag','磁轴','small'],['thr','吸积流接入点','small'],['s09','0.9 GHz','b'],['s3','2–4 GHz','r'],['s10','10 GHz','l']].forEach(([k,t,c])=>{const d=document.createElement('div');d.className='lbl '+c;d.textContent=t;lab.appendChild(d);labels[k]=d});
+  lab.hidden=true;
+  $('#lblBtn').onclick=()=>{lab.hidden=!lab.hidden;$('#lblBtn').setAttribute('aria-pressed',!lab.hidden)};
+  if(matchMedia('(max-width: 600px)').matches)$('#key3d').open=false;
+  rebuildFan(); recolor();
+}
+function beamRL(a,sgn){const B=D.geo.beam;const g=a>=B.TH?Math.exp(-Math.min(a-B.TH,500)/B.WR):Math.exp(-0.5*((B.TH-a)/B.WC)**2);const v=B.P*Math.tanh((a-B.A0)/B.WV)*sgn;return [g*(1+v),g*(1-v)]}
+const FAN_R=0.2;
+function rebuildFan(){
+  if(fan){scene.remove(fan);fanGeo.dispose()}
+  const A0=79,A1=114,na=50,np=40,PH=Math.PI/3;const pos=[],colr=[],idx=[];
+  for(let i=0;i<=na;i++){const a=A0+(A1-A0)*i/na, ar=a*Math.PI/180;for(let j=0;j<=np;j++){const p=-PH+2*PH*j/np;pos.push(Math.sin(ar)*Math.cos(p),Math.sin(ar)*Math.sin(p),Math.cos(ar));colr.push(0,0,0)}}
+  for(let i=0;i<na;i++)for(let j=0;j<np;j++){const a=i*(np+1)+j,b=a+np+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  fanGeo=new THREE.BufferGeometry();fanGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));fanGeo.setAttribute('color',new THREE.Float32BufferAttribute(colr,3));fanGeo.setIndex(idx);
+  fanGeo.userData={A0,A1,na,np};
+  fan=new THREE.Mesh(fanGeo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:0.82,depthWrite:false}));fan.scale.setScalar(FAN_R);scene.add(fan);
+  paintFan(1);
+}
+let fanSgn=0;
+function paintFan(sgn){fanSgn=sgn;const {A0,A1,na,np}=fanGeo.userData;const c=fanGeo.attributes.color.array;const bg=col('--panel'),cR=col('--R'),cL=col('--L');
+  for(let i=0;i<=na;i++){const a=A0+(A1-A0)*i/na;const [r,l]=beamRL(a,sgn);const t=Math.min(1,(r+l)/2.2);const mix=r>=l?cR:cL;const k=0.25+0.75*Math.pow(t,0.5);
+    const cc=bg.clone().lerp(mix,k);for(let j=0;j<=np;j++){const q=(i*(np+1)+j)*3;c[q]=cc.r;c[q+1]=cc.g;c[q+2]=cc.b}}
+  fanGeo.attributes.color.needsUpdate=true}
+function recolor(){if(!scene)return;const ink=col('--ink'),ink2=col('--ink2'),mut=col('--muted'),mat=col('--matter');
+  wd.material.color=new THREE.Color(0xf4f7ff);spinAx.material.color=mut;magAx.material.color=ink2;famLines.forEach(l=>l.material.color=mut);
+  thrFar.material.color=ink2;stream.material.color=mat;if(curtain){curtain.material.color=mat;curtainEdge.material.color=mat;blockM.material.color=ink}donor.material.color=mat;rocheL.forEach(l=>l.material.color=mut);earthArrow.setColor(ink);losLine.material.color=ink2;
+  BANDS.forEach(b=>srcM[b].material.color=col(BCOL[b]));BAND3.forEach(b=>{const c=col(BCOL[b]);resL[b].material.color=c;rings[b].material.color=c;pulses[b].forEach(p=>p.material.color=c)});
+  paintFan(fanSgn||1);thrTubeColor=mat;if(thrTube)thrTube.material.color=thrTubeColor;
+  replotAll&&replotAll()}
+let thrTubeColor;
+function setFrame(i,fromLoop){fi=i;if(!fromLoop||true)$('#slider').value=i;update3D();updateCharts()}
+function fieldPts(L,u,m,lmax,n,sel){const out=[];for(let k=0;k<n;k++){const lam=-lmax+2*lmax*k/(n-1);if(sel&&!sel(lam))continue;const r=L*Math.cos(lam)**2;out.push(new THREE.Vector3().addScaledVector(u,r*Math.cos(lam)).addScaledVector(m,r*Math.sin(lam)))}return out}
+function update3D(){
+  const g=D.geo,i=fi;const m=V3(g.m[i]),u=V3(g.u[i]),L=g.L_over_a[i],south=g.south[i];
+  const rw=g.rwd_over_a;
+  magAx.geometry.setFromPoints([m.clone().multiplyScalar(-0.42),m.clone().multiplyScalar(0.42)]);magAx.computeLineDistances();
+  // field-line family on the white dwarf
+  const z=new THREE.Vector3(0,0,1),e1=z.clone().addScaledVector(m,-z.dot(m)).normalize(),e2=new THREE.Vector3().crossVectors(m,e1);
+  famLines.forEach((l,k)=>{const Lk=k<8?0.3:0.55;const ph=(k%8)/8*Math.PI*2;const uu=e1.clone().multiplyScalar(Math.cos(ph)).addScaledVector(e2,Math.sin(ph));const lmax=Math.acos(Math.sqrt(rw*EN/Lk));
+    const p=fieldPts(Lk,uu,m,lmax,81);const arr=l.geometry.attributes.position.array;p.forEach((v,j)=>{arr[3*j]=v.x;arr[3*j+1]=v.y;arr[3*j+2]=v.z});l.geometry.attributes.position.needsUpdate=true;l.geometry.computeBoundingSphere()});
+  // threaded field line: whole line thin; the part from the threading point to the pole carries the gas (funnel)
+  const sg=south?-1:1;const lmax=Math.acos(Math.sqrt(rw*EN/L));
+  const all=fieldPts(L,u,m,lmax,161), near=fieldPts(L,u,m,lmax,161,lam=>sg*lam>=0);
+  const fa=thrFar.geometry.attributes.position.array;all.forEach((v,j)=>{fa[3*j]=v.x;fa[3*j+1]=v.y;fa[3*j+2]=v.z});thrFar.geometry.attributes.position.needsUpdate=true;thrFar.geometry.computeBoundingSphere();
+  let it=0;near.forEach((v,j)=>{if(Math.abs(v.z)<Math.abs(near[it].z))it=j});const thr=near[it];
+  const funnel=near[0].length()<near[near.length-1].length()?near.slice(0,it+1):near.slice(it);
+  if(thrTube){scene.remove(thrTube);thrTube.geometry.dispose()}
+  thrTube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(funnel),60,0.007,6,false),new THREE.MeshBasicMaterial({color:thrTubeColor}));scene.add(thrTube);
+  // binary frame: the threading point leads the donor by the deflection of the ballistic stream
+  const az=Math.atan2(thr.y,thr.x);binG.rotation.z=az-D.binary.phi_stream_deg*Math.PI/180;
+  // accretion curtain: the field line through every point of the stream, from the stream to the white dwarf
+  {const rot=binG.rotation.z,cr=Math.cos(rot),sr=Math.sin(rot),ST=D.binary.stream,NS=ST.length,NL=g.curtain.n_lat,arr=curtain.geometry.attributes.position.array;
+   for(let j=0;j<NS;j++){const x=cr*ST[j][0]-sr*ST[j][1],y=sr*ST[j][0]+cr*ST[j][1],r=Math.hypot(x,y),px=x/r,py=y/r,sl=px*m.x+py*m.y,lam0=Math.asin(sl);
+     let ux=px-sl*m.x,uy=py-sl*m.y,uz=-sl*m.z;const un=Math.hypot(ux,uy,uz);ux/=un;uy/=un;uz/=un;const Lp=r/Math.cos(lam0)**2,lend=Math.sign(lam0)*Math.acos(Math.sqrt(Math.min(1,rw*EN/Lp)));
+     for(let k=0;k<NL;k++){const lam=lam0+(lend-lam0)*k/(NL-1),rr=Lp*Math.cos(lam)**2,c=Math.cos(lam),s_=Math.sin(lam),o=3*(j*NL+k);arr[o]=rr*(c*ux+s_*m.x);arr[o+1]=rr*(c*uy+s_*m.y);arr[o+2]=rr*(c*uz+s_*m.z)}}
+   curtain.geometry.attributes.position.needsUpdate=true;curtain.geometry.computeBoundingSphere();
+   const ea=curtainEdge.geometry.attributes.position.array;let q=0;[0,6,12,18,24,30,36,42,48,54,NS-1].forEach(j=>{for(let k=0;k<NL-1;k++)for(const kk of [k,k+1]){const o=3*(j*NL+kk);ea[q++]=arr[o];ea[q++]=arr[o+1];ea[q++]=arr[o+2]}});
+   curtainEdge.geometry.attributes.position.needsUpdate=true;curtainEdge.geometry.computeBoundingSphere();curtain.visible=curtainEdge.visible=showCurtain}
+  BANDS.forEach(b=>{const s=g.sources[b];srcM[b].position.copy(V3(s.pos[i]))});
+  // resonance contours (|B| = f / 2.8 MHz per G) in the plane of the threaded line, and cone-wall rings
+  BAND3.forEach(b=>{const k=0.5*g.bp_MG*1e6/(parseFloat(b)/2.7992e-3);const arr=resL[b].geometry.attributes.position.array;
+    for(let j=0;j<240;j++){const th=j/240*2*Math.PI,sn=Math.sin(th),cs=Math.cos(th);const r=rw*Math.cbrt(k*Math.sqrt(1+3*sn*sn));arr[3*j]=r*(cs*u.x+sn*m.x);arr[3*j+1]=r*(cs*u.y+sn*m.y);arr[3*j+2]=r*(cs*u.z+sn*m.z)}
+    resL[b].geometry.attributes.position.needsUpdate=true;resL[b].geometry.computeBoundingSphere();
+    const sb=g.sources[b];rings[b].visible=(b===band)||(band==='2'||band==='4')&&b==='3.05';rings[b].position.copy(V3(g.sources[rings[b].visible?band:b].pos[i]));rings[b].quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),V3(g.sources[rings[b].visible?band:b].tng[i]))});
+  // fan at the chosen band
+  const s=g.sources[band],P=V3(s.pos[i]),T=V3(s.tng[i]);fan.position.copy(P);
+  {const q1=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),T);const nn=V3(g.los);const ep=nn.clone().addScaledVector(T,-nn.dot(T)).normalize();const x1=new THREE.Vector3(1,0,0).applyQuaternion(q1);
+   const ang=Math.atan2(new THREE.Vector3().crossVectors(x1,ep).dot(T),x1.dot(ep));fan.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(T,ang).multiply(q1))}
+  const sgn=south?1:-1;if(sgn!==fanSgn)paintFan(sgn);
+  const n=V3(g.los);const hp=showCurtain&&g.curtain.blocked[band][i]&&g.curtain.hit[band][i]?V3(g.curtain.hit[band][i]):null;
+  losLine.geometry.setFromPoints([P,hp?hp:P.clone().addScaledVector(n,0.95)]);losLine.computeLineDistances();
+  blockM.visible=!!hp;if(hp){blockM.position.copy(hp);blockM.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n)}
+  const a=s.alpha[i];pierce.visible=a>79&&a<114;pierce.position.copy(P.clone().addScaledVector(n,FAN_R));
+  const [r,l]=beamRL(a,sgn);pierce.material.color=r>=l?col('--R'):col('--L');pierce.scale.setScalar(0.6+1.6*Math.min(1,(r+l)/2));
+  wd.userData={thr};
+  // HUD and readout
+  $('#hud').innerHTML=`UT <b>${D.geo.ut[i]}</b>&nbsp;&nbsp;自转相位 <b>${g.spin_phase[i].toFixed(3)}</b><br>${BNAME[band]} 处的 α = <b>${a.toFixed(1)}°</b>&nbsp;&nbsp;${(()=>{if((r+l)/2<=0.08)return a<g.beam.TH?'在锥内：无辐射':'在束流之外：无辐射';return r>=l?'右旋':'左旋'})()}${hp?'<br><b>视线穿过吸积帘：被挡住</b>':''}`;
+  const ro=$('#readout');ro.innerHTML='';
+  [['UT 2025-03-25',D.geo.ut[i],''],['自转相位',g.spin_phase[i].toFixed(3),''],['拍相位',g.beat_phase[i].toFixed(3),'']].concat(BAND3.map(b=>{const ab=g.sources[b].alpha[i];const [rr,ll]=beamRL(ab,sgn);const vis=(rr+ll)/2>0.08,blk=showCurtain&&g.curtain.blocked[b][i];return [BNAME[b]+' 处的 α',ab.toFixed(1)+'°'+(vis?(rr>=ll?' · 右旋':' · 左旋')+(blk?' · 被挡':''):''),BCOL[b]]})).forEach(([k,v,c])=>{const d=document.createElement('div');d.className='ro';if(c)d.style.borderLeft='4px solid var('+c+')';d.innerHTML=`<div class="k">${k}</div><div class="v">${v}</div>`;ro.appendChild(d)});
+}
+function render3D(){if(!R3)return;ctrl.update();
+  const st=$('#stage'),w=st.clientWidth,h=st.clientHeight,g=D.geo,i=fi;
+  // signal dots: travel from each source toward Earth while its beam points at us (model intensity sets their size)
+  const now=performance.now()*0.00022,n=V3(g.los);
+  BAND3.forEach(b=>{const s=g.sources[b];const I=(s.R[i]+s.L[i])/2;const P=V3(s.pos[i]);const dmax=showCurtain&&g.curtain.blocked[b][i]&&g.curtain.hit[b][i]?V3(g.curtain.hit[b][i]).sub(P).dot(n):9;
+    pulses[b].forEach((p,k)=>{const f=REDUCED?(k+0.5)/5:((now+k/5)%1);const d=0.05+f*0.95;p.visible=I>0.04&&d<dmax;p.position.copy(P).addScaledVector(n,d);p.scale.setScalar(0.5+1.7*Math.sqrt(Math.min(1,I/1.2)))})});
+  R3.render(scene,cam);
+  if($('#labels').hidden)return;
+  const place=(k,v)=>{const p=v.clone().project(cam);const d=labels[k];if(p.z>1){d.hidden=true;return}d.hidden=false;d.style.left=((p.x+1)/2*w)+'px';d.style.top=((1-p.y)/2*h)+'px'};
+  const dw=binG.localToWorld(new THREE.Vector3(1,0,0)),sm=D.binary.stream[Math.floor(D.binary.stream.length*0.35)];
+  place('wd',new THREE.Vector3(0,0,g.rwd_over_a*EN));place('donor',dw.add(new THREE.Vector3(0,0,D.binary.donor_RL_over_a+0.02)));place('str',binG.localToWorld(new THREE.Vector3(sm[0],sm[1],0)));place('earth',n.clone().multiplyScalar(1.18));
+  place('spin',new THREE.Vector3(0,0,0.58));place('mag',V3(g.m[i]).multiplyScalar(0.45));place('thr',wd.userData.thr||new THREE.Vector3());
+  place('s09',V3(g.sources['0.9'].pos[i]));place('s3',V3(g.sources['3.05'].pos[i]));place('s10',V3(g.sources['10'].pos[i]));
+}
+/* ---------- charts linked to the frame ---------- */
+const cur={};let replotAll=null;
+function cursor(c,key){const l=el('line',{y1:c.m.t,y2:c.H-c.m.b,stroke:css('--ink'),'stroke-width':1,'stroke-dasharray':'3 3'},c.svg);cur[key]={c,l}}
+function buildLC(){
+  const h=$('#chLC');h.innerHTML='';const M=D.mar25;const c=chart(h,{W:560,H:210,x:[937,1032],y:[-6,11],xt:[945,960,975,990,1005,1020],xf:v=>hm(v).slice(0,5),yt:[-5,0,5,10],xl:'UT',yl:'mJy'});
+  el('rect',{x:c.X(972),y:c.m.t,width:c.X(978)-c.X(972),height:c.H-c.m.t-c.m.b,fill:css('--soft')},c.plot);
+  const tl=el('text',{x:c.X(975),y:c.m.t+11,'text-anchor':'middle'},c.plot);tl.textContent='预言的第二次爆发';
+  el('line',{x1:c.m.l,x2:c.W-c.m.r,y1:c.Y(0),y2:c.Y(0),stroke:css('--line')},c.plot);
+  M.t_min.forEach((t,k)=>{el('circle',{cx:c.X(t),cy:c.Y(M.I[k]),r:1.6,fill:css('--ink2'),opacity:0.7},c.plot)});
+  M.t_min.forEach((t,k)=>{const v=M.V[k];el('circle',{cx:c.X(t),cy:c.Y(clampV(v,-6,11)),r:1.8,fill:css(v>=0?'--R':'--L')},c.plot)});
+  const MB=(showCurtain&&M.model_blocked)||[];const part=(arr,hid)=>arr.map((v,k)=>(!!MB[k])===hid?v:null);
+  path(c,M.model_t,part(M.model_I,false),{stroke:css('--ink'),'stroke-width':1.6});path(c,M.model_t,part(M.model_V,false),{stroke:css('--ink'),'stroke-width':1.2,'stroke-dasharray':'4 3'});
+  if(MB.length){path(c,M.model_t,part(M.model_I,true),{stroke:css('--muted'),'stroke-width':1.3,'stroke-dasharray':'1.5 3'});path(c,M.model_t,part(M.model_V,true),{stroke:css('--muted'),'stroke-width':1.1,'stroke-dasharray':'1.5 3'});
+    const t2=el('text',{x:c.X(975),y:c.m.t+23,'text-anchor':'middle'},c.plot);t2.textContent='视线穿过吸积帘'}
+  cursor(c,'lc');
+  c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const t=c.inv(p.x);let k=0;M.t_min.forEach((x,j)=>{if(Math.abs(x-t)<Math.abs(M.t_min[k]-t))k=j});showTip(e,`${hm(M.t_min[k])} UT<br>I = ${M.I[k].toFixed(2)} mJy<br>V = ${M.V[k].toFixed(2)} mJy （${M.V[k]>=0?'右旋':'左旋'}）`)});
+  c.svg.addEventListener('mouseleave',hideTip);c.svg.addEventListener('click',e=>{const p=svgPoint(c.svg,e);setFrame(nearest(c.inv(p.x)))});c.svg.style.cursor='pointer';
+}
+function buildAlpha(){
+  const h=$('#chA');h.innerHTML='';const g=D.geo;const c=chart(h,{W:560,H:200,x:[937,1032],y:[60,130],xt:[945,960,975,990,1005,1020],xf:v=>hm(v).slice(0,5),yt:[70,84,90,110,130],yf:v=>v+'°',xl:'UT',yl:'α'});
+  const sgn=g.south[0]?1:-1;
+  for(let a=60;a<130;a++){const [r,l]=beamRL(a+0.5,sgn);const I=(r+l)/2;if(I<0.03)continue;el('rect',{x:c.m.l,y:c.Y(a+1),width:c.W-c.m.l-c.m.r,height:c.Y(a)-c.Y(a+1)+0.4,fill:css(r>=l?'--R':'--L'),opacity:Math.min(0.5,0.06+0.4*I)},c.plot)}
+  [[84,'锥面 84°'],[90,'垂直于 B，90°']].forEach(([v,t])=>{el('line',{x1:c.m.l,x2:c.W-c.m.r,y1:c.Y(v),y2:c.Y(v),stroke:css('--muted'),'stroke-dasharray':v===90?'2 3':'0'},c.plot);const tt=el('text',{x:c.m.l+4,y:c.Y(v)-3},c.plot);tt.textContent=t});
+  BANDS.forEach(b=>path(c,g.t_min,g.sources[b].alpha.map(a=>a<58||a>132?null:a),{stroke:css(BCOL[b]),'stroke-width':b==='2'||b==='4'?1:2.2,'stroke-dasharray':(b==='2'||b==='4')?'3 3':'0'}));
+  cursor(c,'a');
+  c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const k=nearest(c.inv(p.x));showTip(e,`${g.ut[k]} UT<br>`+BAND3.map(b=>`${BNAME[b]}：α = ${g.sources[b].alpha[k].toFixed(1)}°`).join('<br>'))});
+  c.svg.addEventListener('mouseleave',hideTip);c.svg.addEventListener('click',e=>{const p=svgPoint(c.svg,e);setFrame(nearest(c.inv(p.x)))});c.svg.style.cursor='pointer';
+}
+function updateCharts(){const t=D.geo.t_min[fi];['lc','a','pred'].forEach(k=>{if(cur[k]){const x=cur[k].c.X(t);cur[k].l.setAttribute('x1',x);cur[k].l.setAttribute('x2',x)}});
+  if(cur.stack){const ph=D.geo.spin_phase[fi];cur.stack.forEach(({c,l})=>{const x=c.X(ph);l.setAttribute('x1',x);l.setAttribute('x2',x)})}}
+/* ---------- bands ---------- */
+function buildHero(){
+  const h=$('#chHero');if(!h)return;h.innerHTML='';const M=D.mar25,T0=1012.3,T1=1020.2;
+  const c=chart(h,{W:520,H:240,m:{l:40,r:10,t:12,b:30},x:[T0,T1],y:[-6,11],xt:[1013,1015,1017,1019],xf:v=>hm(v).slice(0,5),yt:[-5,0,5,10],yl:'mJy'});
+  el('line',{x1:c.m.l,x2:c.W-c.m.r,y1:c.Y(0),y2:c.Y(0),stroke:css('--line')},c.plot);
+  const bw=Math.max(2,(c.X(T0+10/60)-c.X(T0))*0.8);
+  M.t_min.forEach((t,k)=>{if(t<T0||t>T1)return;const v=M.V[k];if(v==null)return;const y0=c.Y(0),y1=c.Y(clampV(v,-6,11));el('rect',{x:c.X(t)-bw/2,y:Math.min(y0,y1),width:bw,height:Math.abs(y1-y0),rx:1,fill:css(v>=0?'--R':'--L'),opacity:0.85},c.plot)});
+  path(c,M.t_min,M.I.map((v,k)=>M.t_min[k]<T0||M.t_min[k]>T1?null:v),{stroke:css('--ink2'),'stroke-width':1.8});
+  const tz=1016.03;el('line',{x1:c.X(tz),x2:c.X(tz),y1:c.m.t,y2:c.H-c.m.b,stroke:css('--muted'),'stroke-dasharray':'3 3'},c.plot);
+  const t1=el('text',{x:c.X(tz)-6,y:c.Y(9.5),'text-anchor':'end'},c.plot);t1.textContent='← 右旋';const t2=el('text',{x:c.X(tz)+6,y:c.Y(9.5)},c.plot);t2.textContent='左旋 →';
+  const t3=el('text',{x:c.X(tz),y:c.H-c.m.b-4,'text-anchor':'middle'},c.plot);t3.textContent='16:56 翻转';
+  c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const tt=c.inv(p.x);let k=0;M.t_min.forEach((x,j)=>{if(Math.abs(x-tt)<Math.abs(M.t_min[k]-tt))k=j});showTip(e,`${hm(M.t_min[k])} UT<br>I = ${M.I[k].toFixed(2)} mJy<br>V = ${M.V[k].toFixed(2)} mJy`)});c.svg.addEventListener('mouseleave',hideTip);
+}
+function buildBandCards(){
+  const g=D.geo;const r=b=>Math.min(...g.sources[b].r_over_a).toFixed(2);
+  const s10='2018 年 4 月 9 日两段平均 0.079 mJy（与 Barrett et al. 2020 一致）；2019 年 3 月 5 日两段平均 0.126 mJy，其中一段有 3 分钟增亮';
+  const cards=[
+    ['--b09','0.9 GHz','ASKAP',[['来源',r('0.9')+' a，磁场 ≈0.32 kG，在吸积流接入点'],['观测','2019、2023 和 2026 年的圆偏振事件；对 39 次快照的盲搜只找到 2019 和 2026 年的事件'],['说明','2026 年 7 月的爆发从自转相位 0.52 开始，超过 10¹⁷ erg s⁻¹ Hz⁻¹']]],
+    ['--b3','2–4 GHz','VLA, VLASS',[['来源',r('4')+'–'+r('2')+' a，磁场 0.7–1.4 kG'],['观测','2025 年 3 月 18 日和 25 日的 VLA 跟踪观测；9 月 VLASS 的三次扫过'],['说明','主爆发：5 分钟，峰值 10 mJy，+67% → −70%，线偏振 <14%']]],
+    ['--b10','10 GHz','VLA',[['来源',r('10')+' a，磁场 ≈3.6 kG'],['观测',s10],['说明','0.08–0.13 mJy 的弱辐射；2019 年 3 月 5 日有一次 3 分钟增亮']]],
+    ['--bir','红外','NEOWISE, SPHEREx',[['成因','吸积柱的回旋辐射'],['观测','3–5 μm 流量随自转调制；9 月爆发几天后是长期中位值的 2.3 倍'],['用途','把极区磁场限制在 10–31 MG']]],
+    ['--bopt','光学','TESS, ZTF',[['成因','吸积柱的回旋辐射和热斑'],['观测','在 81.29 min 自转周期上有强调制；振幅随拍相位变化'],['用途','确定自转相位零点（光学极大）和吸积状态']]],
+    ['--bx','X 射线','NuSTAR',[['成因','吸积柱底部的激波'],['观测','吸积率 ≈3×10⁻¹¹ M☉/yr，半个拍周期内变化 4.5 倍（Agarwal & Rana 2026）'],['用途','确定爆发时的吸积率']]],
+  ];
+  const host=$('#bandCards');host.innerHTML='';
+  cards.forEach(([c,name,tel,rows])=>{const d=document.createElement('div');d.className='panel band';d.style.borderTop='4px solid var('+c+')';d.innerHTML=`<div class="tag"><i style="background:var(${c})"></i>${name}<span style="color:var(--muted);font-family:var(--f-body);font-weight:400">· ${tel}</span></div><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;host.appendChild(d)});
+}
+function buildSubs(){
+  const h=$('#subs');h.innerHTML='';const M=D.mar25,SC=['--s1','--s2','--s3'],T0=1012.5,T1=1020.5;
+  const c=chart(h,{W:560,H:270,m:{l:44,r:12,t:10,b:34},x:[T0,T1],y:[-7,4],xt:[1013,1015,1017,1019],xf:v=>hm(v).slice(0,5),yt:[-6,-3,0,3],yl:'V (mJy)',xl:'UT 2025-03-25'});
+  el('line',{x1:c.m.l,x2:c.W-c.m.r,y1:c.Y(0),y2:c.Y(0),stroke:css('--line')},c.plot);
+  M.sub.forEach((s,j)=>{const cc=css(SC[j]);
+    M.sub_t.forEach((x,k)=>{if(x<T0||x>T1)return;const v=s.V[k];if(v==null)return;el('circle',{cx:c.X(x),cy:c.Y(clampV(v,-7,4)),r:2.4,fill:cc,stroke:css('--panel'),'stroke-width':0.6},c.plot)});
+    path(c,M.sub_t,s.Vm.map((v,k)=>M.sub_t[k]<T0||M.sub_t[k]>T1?null:v),{stroke:cc,'stroke-width':2});
+    for(let k=0;k<M.sub_t.length-1;k++){const a=s.Vm[k],b=s.Vm[k+1],x=M.sub_t[k];if(x<1014||x>T1||a==null||b==null)continue;if(a>0&&b<=0){const tz=x+(M.sub_t[k+1]-x)*a/(a-b);el('line',{x1:c.X(tz),x2:c.X(tz),y1:c.Y(0)-9,y2:c.Y(0)+9,stroke:cc,'stroke-width':2.4},c.plot);break}}});
+  c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const tt=c.inv(p.x);let k=0;M.sub_t.forEach((x,j)=>{if(Math.abs(x-tt)<Math.abs(M.sub_t[k]-tt))k=j});showTip(e,`${hm(M.sub_t[k])} UT<br>`+M.sub.map(s=>`${s.label}：V ${(+s.V[k]).toFixed(2)}，模型 ${(+s.Vm[k]).toFixed(2)} mJy`).join('<br>'))});c.svg.addEventListener('mouseleave',hideTip);
+}
+function buildFR(){
+  const h=$('#chFR');h.innerHTML='';const F=D.fieldline,B=D.binary,g=D.geo,i0=nearest(1016);
+  const c=chart(h,{W:560,H:300,m:{l:48,r:14,t:12,b:36},x:[0,0.9],y:[0.3,40],logy:true,xt:[0,0.2,0.4,0.6,0.8],yt:[0.3,1,3,10,30],xl:'到白矮星的距离（a）',yl:'回旋频率（GHz）'});
+  const clip=el('clipPath',{id:'frclip'},c.svg);el('rect',{x:c.m.l,y:c.m.t,width:c.W-c.m.l-c.m.r,height:c.H-c.m.t-c.m.b},clip);c.plot.setAttribute('clip-path','url(#frclip)');
+  [['0.9',0.745,1.03],['3.05',2,4],['10',8,12]].forEach(([b,lo,hi])=>{el('rect',{x:c.m.l,y:c.Y(hi),width:c.W-c.m.l-c.m.r,height:c.Y(lo)-c.Y(hi),fill:css(BCOL[b]),opacity:0.22},c.plot);const t=el('text',{x:c.W-c.m.r-4,y:c.Y(Math.sqrt(lo*hi))+4,'text-anchor':'end'},c.svg);t.textContent=BNAME[b]});
+  el('rect',{x:c.X(g.r_th_over_a),y:c.m.t,width:c.X(0.9)-c.X(g.r_th_over_a),height:c.H-c.m.t-c.m.b,fill:css('--soft'),opacity:0.7},c.plot);
+  [[g.r_th_over_a,'吸积流接入点',-3,'end'],[B.L1_over_a,'L1',3,'start']].forEach(([x,t,dx,an])=>{el('line',{x1:c.X(x),x2:c.X(x),y1:c.m.t,y2:c.H-c.m.b,stroke:css('--muted'),'stroke-dasharray':'3 3'},c.plot);const tx=el('text',{x:c.X(x)+dx,y:c.m.t+11,'text-anchor':an},c.svg);tx.textContent=t});
+  const tn=el('text',{x:c.X(0.725),y:c.m.t+30,'text-anchor':'middle'},c.svg);tn.textContent='无吸积气体';
+  const cut=(arr)=>arr.map(v=>v>0.2&&v<60?v:null);
+  ['10','31'].forEach(k=>path(c,F.by_bp[k].r,cut(F.by_bp[k].f),{stroke:css('--ink2'),'stroke-width':1,'stroke-dasharray':'5 4'}));
+  path(c,F.by_bp['16'].r,cut(F.by_bp['16'].f.map(v=>v*2)),{stroke:css('--ink2'),'stroke-width':1.2,'stroke-dasharray':'1 3'});
+  path(c,F.by_bp['16'].r,cut(F.by_bp['16'].f),{stroke:css('--ink'),'stroke-width':2.2});
+  BAND3.forEach(b=>{const r=g.sources[b].r_over_a[i0];const pt=el('circle',{cx:c.X(r),cy:c.Y(parseFloat(b)),r:5.5,fill:css(BCOL[b]),stroke:css('--panel'),'stroke-width':2},c.svg);
+    pt.addEventListener('mousemove',e=>showTip(e,`<b>${BNAME[b]}</b><br>发射位置 ${r.toFixed(2)} a<br>磁场 ${(parseFloat(b)/2.7992).toFixed(2)} kG<br>要求 n<sub>e</sub> 低于 ${((parseFloat(b)*1e9/8980)**2).toExponential(1)} cm⁻³`));pt.addEventListener('mouseleave',hideTip)});
+}
+function buildPred(){
+  const h=$('#chPred');h.innerHTML='';const g=D.geo;const c=chart(h,{W:560,H:230,x:[937,1032],y:[0,1.1],xt:[945,960,975,990,1005,1020],xf:v=>hm(v).slice(0,5),yt:[0,0.5,1],yl:'相对强度',xl:'UT 2025-03-25'});
+  BAND3.forEach(b=>{const s=g.sources[b];const I=s.R.map((r,k)=>(r+s.L[k])/2);const mx=Math.max(...I);path(c,g.t_min,I.map(v=>v/mx),{stroke:css(BCOL[b]),'stroke-width':2})});
+  cursor(c,'pred');
+  c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const k=nearest(c.inv(p.x));showTip(e,`${g.ut[k]} UT<br>`+BAND3.map(b=>`${BNAME[b]}：α = ${g.sources[b].alpha[k].toFixed(1)}°`).join('<br>'))});c.svg.addEventListener('mouseleave',hideTip);
+  c.svg.addEventListener('click',e=>{const p=svgPoint(c.svg,e);setFrame(nearest(c.inv(p.x)))});c.svg.style.cursor='pointer';
+}
+/* ---------- phase plots ---------- */
+function buildStack(){
+  const h=$('#stack');h.innerHTML='';cur.stack=[];
+  const ord={'opt':0,'3':1,'0.9':2,'10':3},BC={'opt':'--bopt','3':'--b3','0.9':'--b09','10':'--b10'};
+  const rows=[{name:'TESS optical (spin modulation)',band:'opt',tess:true}].concat(D.epochs.slice().sort((a,b)=>ord[a.band]-ord[b.band]));
+  rows.forEach(r=>{const box=document.createElement('div');box.style.minWidth='0';h.appendChild(box);
+    const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f>=5?5:f>=2?2:1)*e};
+    let yr=[0,1.15],yt=[0,0.5,1],yf=v=>v.toFixed(1),unit='相对流量';
+    if(!r.tess){const uJ=!!r.span||!!r.uJy;const k=uJ?1000:1;const vals=[].concat(r.V||[],r.I||[]).filter(v=>v!=null&&isFinite(v)).map(v=>v*k);
+      const mx=Math.max(uJ?20:0.5,...vals.map(Math.abs));const t=nice(mx*0.95);unit=uJ?'μJy':'mJy';
+      if(r.I&&!r.V){yr=[0,mx*1.35/k];yt=[0,t/k];}else{yr=[-mx*1.2/k,mx*1.2/k];yt=[-t/k,0,t/k];}
+      yf=v=>{const q=v*k;return Math.abs(q)<1e-9?'0':(Math.abs(q)>=10||Number.isInteger(q)?q.toFixed(0):q.toFixed(1))};}
+    const last=r===rows[rows.length-1];
+    const c=chart(box,{W:560,H:last?112:92,m:{l:56,r:10,t:18,b:last?28:6},x:[0,1],y:yr,xt:last?[0,0.2,0.4,0.6,0.8,1]:[],xl:last?'自转相位':'',yt,yf});
+    const bc=css(BC[r.band]);
+    el('rect',{x:c.m.l,y:c.m.t,width:c.W-c.m.l-c.m.r,height:c.H-c.m.t-c.m.b,fill:bc,opacity:0.06},c.plot);
+    el('rect',{x:0,y:2,width:5,height:c.H-c.m.b-2,rx:2,fill:bc},c.svg);
+    const ul=el('text',{x:12,y:(c.m.t+c.H-c.m.b)/2,'text-anchor':'middle',transform:`rotate(-90 12 ${(c.m.t+c.H-c.m.b)/2})`,'font-size':10},c.svg);ul.textContent=r.tess?'相对':unit;
+    el('line',{x1:c.m.l,x2:c.m.l,y1:c.m.t,y2:c.H-c.m.b,stroke:css('--line')},c.svg);
+    const tl=el('text',{x:c.m.l+2,y:12},c.svg);tl.textContent=zh(r.name)+(r.beat!=null?`   拍相位 ${(+r.beat).toFixed(2)}`:'');
+    if(!r.tess)el('line',{x1:c.m.l,x2:c.W-c.m.r,y1:c.Y(0),y2:c.Y(0),stroke:css('--line')},c.plot);
+    if(r.tess){path(c,D.tess.ph,D.tess.flux,{stroke:bc,'stroke-width':1.8})}
+    else if(r.span){r.I.forEach(v=>{el('line',{x1:c.X(r.ph[0]),x2:c.X(r.ph[1]),y1:c.Y(v),y2:c.Y(v),stroke:bc,'stroke-width':4},c.plot)})}
+    else{
+      if(r.I&&!r.points){const o=r.ph.map((p,k)=>[p,r.I[k]]).sort((a,b)=>a[0]-b[0]);let d='';let prev=null;o.forEach(([p,v])=>{if(v==null)return;d+=((prev==null||p-prev>0.02)?'M':'L')+c.X(p).toFixed(1)+','+c.Y(v).toFixed(1);prev=p});el('path',{d,fill:'none',stroke:css('--ink2'),'stroke-width':1,opacity:0.7},c.plot)}
+      if(r.I&&r.points)r.ph.forEach((p,k)=>el('circle',{cx:c.X(p),cy:c.Y(r.I[k]),r:3.2,fill:'none',stroke:css('--ink2'),'stroke-width':1.2},c.plot));
+      r.ph.forEach((p,k)=>{const v=r.V[k];if(v==null||!isFinite(v))return;el('circle',{cx:c.X(p),cy:c.Y(v),r:r.points?4:2,fill:css(v>=0?'--R':'--L')},c.plot)});
+    }
+    const l=el('line',{y1:c.m.t,y2:c.H-c.m.b,stroke:css('--ink'),'stroke-dasharray':'3 3'},c.svg);cur.stack.push({c,l});
+    c.svg.addEventListener('mousemove',e=>{const p=svgPoint(c.svg,e);const ph=c.inv(p.x);let html=`<b>${zh(r.name)}</b><br>自转相位 ${ph.toFixed(3)}`;
+      if(r.V&&!r.tess){let k=0;r.ph.forEach((x,j)=>{if(Math.abs(x-ph)<Math.abs(r.ph[k]-ph))k=j});html+=`<br>V = ${(+r.V[k]).toFixed(2)} mJy`+(r.I?`, I = ${(+r.I[k]).toFixed(2)} mJy`:'')}
+      if(r.span)html+=`<br>I = ${(r.I[0]*1e3).toFixed(0)}±${(r.eI[0]*1e3).toFixed(0)} μJy`;
+      if(r.note)html+=`<br><span style="color:var(--muted)">${zh(r.note)}</span>`;showTip(e,html)});c.svg.addEventListener('mouseleave',hideTip);
+  });
+}
+function buildRev(){
+  const h=$('#chRev');h.innerHTML='';const c=chart(h,{W:420,H:380,m:{l:46,r:12,t:12,b:34},x:[0,1],y:[0,1],xt:[0,0.25,0.5,0.75,1],yt:[0,0.25,0.5,0.75,1],xl:'拍相位',yl:'自转相位'});
+  const R3g=D.reversals.filter(r=>r.band==='3');const off=Math.atan2(...['sin','cos'].map(f=>R3g.reduce((s,r)=>s+Math[f](2*Math.PI*(r.spin-r.beat)),0)))/(2*Math.PI);
+  const o=(off+1)%1;for(let k=-1;k<=1;k++){const x0=0,x1=1;el('line',{x1:c.X(0),y1:c.Y(o+k),x2:c.X(1),y2:c.Y(o+k+1),stroke:css('--ink2'),'stroke-dasharray':'5 4'},c.plot)}
+  D.model_reversal.forEach(p=>el('circle',{cx:c.X(p[0]),cy:c.Y(p[1]),r:1.7,fill:p[2]==='RL'?css('--ink'):css('--panel'),stroke:css('--ink'),'stroke-width':0.9,opacity:0.75},c.plot));
+  const clip=el('clipPath',{id:'revclip'},c.svg);el('rect',{x:c.m.l,y:c.m.t,width:c.W-c.m.l-c.m.r,height:c.H-c.m.t-c.m.b},clip);c.plot.setAttribute('clip-path','url(#revclip)');
+  D.reversals.forEach(r=>{const cc=css(r.band==='3'?'--b3':'--b09');const X=c.X(r.beat),Y=c.Y(r.spin);
+    el('line',{x1:c.X(r.beat-r.beat_err),x2:c.X(r.beat+r.beat_err),y1:Y,y2:Y,stroke:cc},c.svg);el('line',{x1:X,x2:X,y1:c.Y(r.spin-r.spin_err),y2:c.Y(r.spin+r.spin_err),stroke:cc},c.svg);
+    const pt=el('circle',{cx:X,cy:Y,r:6,fill:r.band==='3'?cc:css('--panel'),stroke:cc,'stroke-width':2},c.svg);
+    const t=el('text',{x:X+9,y:Y-8},c.svg);t.textContent=zh(r.name.replace('2025 ','').replace(' (0.9 GHz onset)',''));
+    pt.addEventListener('mousemove',e=>showTip(e,`<b>${r.name.replace('(0.9 GHz onset)','（0.9 GHz 爆发起始）')}</b><br>拍相位 ${r.beat.toFixed(2)} ± ${r.beat_err.toFixed(2)}<br>自转相位 ${r.spin.toFixed(3)} ± ${r.spin_err.toFixed(3)}`));pt.addEventListener('mouseleave',hideTip)});
+}
+
+/* ---------- comparison ---------- */
+function buildLP(){
+  const h=$('#chLP');h.innerHTML='';const c=chart(h,{W:560,H:330,m:{l:52,r:14,t:10,b:36},x:[0.4,600],y:[3e14,3e24],logx:true,logy:true,xt:[1,10,100],xf:v=>v+' min',yt:[1e15,1e17,1e19,1e21,1e23],yf:v=>'10'+String(Math.round(Math.log10(v))).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),xl:'周期（min）',yl:'峰值 L_ν（erg s⁻¹ Hz⁻¹）'});
+  const cat=o=>/IGR J19552/.test(o)?'ours':/AR Sco|J1912/.test(o)?'wdp':/AM Her|AR UMa|ST LMi|MR Ser|V1432|AE Aqr/.test(o)?'mcv':/dwarf|WISE/.test(o)?'md':'lpt';
+  const cc={ours:'--ink',wdp:'--b10',mcv:'--b3',lpt:'--b09',md:'--muted'};
+  const lab={'ILT J1101+5521':['ILT J1101',8,4],'GLEAM-X J0704-37':['GLEAM-X J0704',8,4],'AR Sco':['AR Sco',8,4],'ASKAP J1745-5051 pulses (n=62)':['J1745−5051 的 62 个脉冲',-8,22,'end'],'AM Her 1982 flare':['AM Her 1982 年耀发',8,10],'IGR J19552+0044 2025 Mar 25 burst peak (10 s)':['IGR J19552+0044',-8,-8,'end'],'ASKAP/DART J1832-0911':['J1832−0911',8,4],'eRASSU J191213.9-441044 (J1912-4410)':['J1912−4410',8,4]};
+  const rows=D.context.filter(r=>isFinite(r.P_min)&&r.P_min>0&&r.L>0&&!/stack|quiescent|SRSC/.test(r.object));
+  rows.sort((a,b)=>(cat(a.object)==='ours')-(cat(b.object)==='ours'));
+  rows.forEach(r=>{const k=cat(r.object);const X=c.X(r.P_min),Y=c.Y(r.L);
+    if(/pulses \(n=62\)/.test(r.object)){const m=r.note.match(/min ([\d.e+]+).*max ([\d.e+]+)/);if(m)el('line',{x1:X,x2:X,y1:c.Y(+m[1]),y2:c.Y(+m[2]),stroke:css('--b09'),'stroke-width':5,opacity:0.45},c.plot)}
+    const p=el('circle',{cx:X,cy:Y,r:k==='ours'?6:4.2,fill:css(cc[k]),stroke:css('--panel'),'stroke-width':1.5},c.plot);
+    if(lab[r.object]){const [tx_,dx,dy,an]=lab[r.object];const t=el('text',{x:X+dx,y:Y+dy,'text-anchor':an||'start'},c.plot);t.textContent=tx_;if(k==='ours'){t.setAttribute('font-weight','700');t.style.fill=css('--ink')}}
+    p.addEventListener('mousemove',e=>showTip(e,`<b>${r.object}</b><br>周期 ${r.P_min.toFixed(1)} min<br>L_ν ${r.L.toExponential(1)}<br><span style="color:var(--muted)">${r.kind}</span>`));p.addEventListener('mouseleave',hideTip)});
+}
+function buildCards(){
+  const ink=css('--ink'),ink2=css('--ink2'),mut=css('--muted'),R=css('--R'),L=css('--L'),g3=css('--b3'),v9=css('--b09'),y10=css('--b10'),bg=css('--panel'),soft=css('--soft');
+  const wdS=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${soft}" stroke="${ink}" stroke-width="1.2"/>`;
+  const md=(x,y,r=22)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${R}" fill-opacity="0.25" stroke="${R}" stroke-width="1"/>`;
+  const field=(x,y)=>[18,30,42].map(s=>`<path d="M${x},${y-6} C${x+s},${y-s*1.3} ${x+s},${y+s*1.3} ${x},${y+6}" fill="none" stroke="${mut}" stroke-width="0.8"/><path d="M${x},${y-6} C${x-s},${y-s*1.3} ${x-s},${y+s*1.3} ${x},${y+6}" fill="none" stroke="${mut}" stroke-width="0.8"/>`).join('');
+  const T=(x,y,s,a='middle',c=ink2)=>`<text x="${x}" y="${y}" font-size="11" text-anchor="${a}" fill="${c}">${s}</text>`;
+  const svg=b=>`<svg viewBox="0 0 280 150" role="img">${b}</svg>`;
+  const cards=[
+   {ours:true,title:'IGR J19552+0044',what:'异步极化星 · 3 GHz 爆发',img:svg(`${field(70,78)}${wdS(70,78)}${md(225,78)}<path d="M203,78 C170,80 140,70 120,58" stroke="${g3}" stroke-width="2.4" fill="none"/><path d="M120,58 C108,52 95,48 84,56" stroke="${g3}" stroke-width="3" fill="none"/><circle cx="112" cy="54" r="4" fill="${g3}"/><path d="M112,54 L150,18 L158,30 Z" fill="${R}" fill-opacity="0.45"/><path d="M112,54 L158,30 L163,40 Z" fill="${L}" fill-opacity="0.6"/>${T(70,128,'白矮星自转 81.29 min')}${T(225,128,'伴星，轨道 83.60 min')}${T(160,14,'薄锥：右旋 → 左旋','start')}`),
+    pts:['吸积流接入一条偶极场线；脉泽在 3 GHz 共振层发射','锥与场线近似垂直；视线穿过垂直平面时圆偏振翻转','每个自转周期至多一次，位于固定的轨道相位'],ref:'本工作'},
+   {title:'ASKAP J1745−5051',what:'吸积的极化星 · 1 GHz 附近的周期脉冲',img:svg(`${field(80,78)}${wdS(80,78)}${md(215,78,18)}<path d="M197,78 C160,78 130,60 104,52" stroke="${g3}" stroke-width="2.4" fill="none"/><ellipse cx="80" cy="20" rx="26" ry="9" fill="none" stroke="${v9}" stroke-width="2"/><path d="M80,30 L80,60" stroke="${v9}" stroke-width="1.2" stroke-dasharray="3 3"/>${T(80,128,'脉冲周期 80.7 min')}${T(215,128,'亚恒星伴星')}${T(112,22,'椭圆偏振','start')}`),
+    pts:['80.7 min 的脉冲周期接近轨道周期','线偏振 23–97%，圆偏振 0–56%（椭圆偏振）','两年的计时观测，62 个脉冲；X 射线也受到调制'],ref:'Rose et al. 2026'},
+   {title:'ILT J1101+5521 / GLEAM-X J0704−37',what:'白矮星 + M 型矮星，无吸积 · 低频脉冲',img:svg(`${wdS(80,78,8)}${field(80,78)}${md(205,78,26)}<path d="M88,74 C130,40 170,44 186,60" stroke="${v9}" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/><path d="M88,82 C130,116 170,112 186,96" stroke="${v9}" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>${T(80,128,'低温白矮星')}${T(205,128,'M 型矮星')}${T(140,38,'磁相互作用')}`),
+    pts:['分离，无吸积；脉冲周期等于轨道周期（125.5 min，2.9 h）','以线偏振为主（51%；20–50%）','144–200 MHz 处 L_ν ≈ 10¹⁹–10²⁰，比 IGR J19552+0044 高约两个数量级'],ref:'de Ruiter et al. 2025; Hurley-Walker et al. 2024'},
+   {title:'AR Sco / J1912−4410',what:'白矮星脉冲星 · 宽带同步辐射',img:svg(`${wdS(80,78,8)}<path d="M80,78 L40,30 L56,24 Z" fill="${y10}" fill-opacity="0.5"/><path d="M80,78 L120,126 L104,132 Z" fill="${y10}" fill-opacity="0.5"/><path d="M60,40 A40,40 0 0 1 112,44" fill="none" stroke="${ink2}" stroke-width="1" marker-end=""/>${md(215,78,24)}<path d="M100,70 L190,74" stroke="${y10}" stroke-width="1.4" stroke-dasharray="2 3"/>${T(80,145,'白矮星自转 1.95 / 5.3 min')}${T(215,128,'M 型矮星')}`),
+    pts:['快速自转的白矮星让磁场扫过伴星，并加速电子','从射电到 X 射线的宽带同步辐射；在射电波段，AR Sco 有弱线偏振和最高约 30% 的圆偏振，J1912 为 40–70%','脉冲周期为自转或拍周期；无吸积']
+,ref:'Marsh et al. 2016; Pelisoli et al. 2023'},
+  ];
+  const host=$('#cards');host.innerHTML='';
+  cards.forEach(cd=>{const d=document.createElement('div');d.className='panel card'+(cd.ours?' ours':'');d.innerHTML=`<h3>${cd.title}</h3><div class="what">${cd.what}</div>${cd.img}<ul>${cd.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="what">${cd.ref}</div>`;host.appendChild(d)});
+}
+replotAll=()=>{if(!D)return;buildHero();buildLC();buildAlpha();buildBandCards();buildSubs();buildFR();buildPred();buildStack();buildRev();buildLP();buildCards();updateCharts()};
+})();
+</script>
+
+</body>
+</html>
