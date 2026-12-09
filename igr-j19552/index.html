@@ -521,8 +521,8 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:4px}
       <h3>反转出现的位置：自转相位对拍相位</h3>
       <div class="cap">三次 3 GHz 反转落在同一条对角线上：轨道相位固定，自转相位随拍相位移动</div>
       <div id="chRev"></div>
-      <div class="legend"><span><i class="dot" style="background:var(--b3)"></i>3 GHz 反转</span><span><i class="dot" style="background:var(--b09)"></i>0.9 GHz 爆发起始（2026）</span><span><i style="background:var(--ink2)"></i>固定的轨道相位（虚线）</span><span><i class="dot" style="background:var(--ink)"></i>磁流管模型：视线与磁场垂直（实心为右旋变左旋，空心为左旋变右旋）</span></div>
-      <p class="note">3 月 18 日、3 月 25 日和 9 月 24 日的轨道相位在 0.1 周以内一致。2026 年 0.9 GHz 事件的起始点与 3 月 25 日相差 +0.20 ± 0.15 周，考虑到频率不同，两者是一致的。</p>
+      <div class="legend"><span><i class="dot" style="background:var(--b3)"></i>3 GHz 反转</span><span><i class="dot" style="background:var(--b09)"></i>0.9 GHz 负 V 起始（2026）</span><span><i style="background:var(--ink2)"></i>固定的轨道相位（虚线）</span><span><i class="dot" style="background:var(--ink)"></i>磁流管模型：视线与磁场垂直（实心为右旋变左旋，空心为左旋变右旋）</span></div>
+      <p class="note">3 月 18 日、3 月 25 日和 9 月 24 日的轨道相位在 0.1 周以内一致。2026 年 0.9 GHz 负 V 的起始点与 3 月 25 日相差 +0.20 ± 0.15 周，考虑到频率不同，两者是一致的。</p>
     </div>
   </div>
 </section>
@@ -611,7 +611,7 @@ const hm=m=>{const s=Math.round(m*60);return String(Math.floor(s/3600)).padStart
 const BANDS=['0.9','2','3.05','4','10'], BCOL={'0.9':'--b09','2':'--b3','3.05':'--b3','4':'--b3','10':'--b10'};
 const BNAME={'0.9':'0.9 GHz','2':'2 GHz','3.05':'3 GHz','4':'4 GHz','10':'10 GHz'};
 const BAND3=['0.9','3.05','10'];
-const ZH=[['TESS optical (spin modulation)','TESS 光学（自转调制）'],['(rotation 1)','（第 1 圈）'],['(rotation 2)','（第 2 圈）'],[' beat phase ',' 拍相位 '],['88 min track with two bursts','88 分钟连续观测，含两次爆发'],['20 min track that opens on the tail of a burst','20 分钟，开头是一次爆发的尾巴'],['three survey passes; left- to right-handed within 6.6 min','巡天三次扫过，6.6 分钟内左旋变右旋'],['VAST snapshot, the cataloged detection (69% circular)','VAST 快照，星表记录的那次（圆偏振 69%）'],['2 h track; an event of at least 16 min in the second rotation','2 小时跟踪，第二圈有至少 16 分钟的事件'],['burst in the final 105 s of the snapshot (new, from the blind search)','快照最后 105 秒出现爆发（盲搜新发现）'],['faint steady emission','稳定的弱辐射'],['brightening at 18:17-18:20 UT, 0.08 mJy above the rest of the scan','18:17–18:20 UT 增亮，比同一扫描其他时段高 0.08 mJy'],['first scan higher on short baselines (not attributed to the source)','第一个扫描在短基线上偏高（不归到源上）'],['faint emission, no brightening','弱辐射，无增亮']];
+const ZH=[['TESS optical (spin modulation)','TESS 光学（自转调制）'],['(rotation 1)','（第 1 圈）'],['(rotation 2)','（第 2 圈）'],[' beat phase ',' 拍相位 '],['88 min track with two bursts','88 分钟连续观测，含两次爆发'],['20 min track that opens on the tail of a burst','20 分钟，开头是一次爆发的尾巴'],['three survey passes; left- to right-handed within 6.6 min','巡天三次扫过，6.6 分钟内左旋变右旋'],['VAST snapshot, the cataloged detection (69% circular)','VAST 快照，星表记录的那次（圆偏振 69%）'],['2 h track; an event of at least 16 min in the second rotation','2 小时跟踪，第二圈有至少 16 分钟的事件'],['negative V in the final 105 s of the snapshot (from the blind search)','快照最后 105 秒 V 为负（盲搜找到）'],['faint steady emission','稳定的弱辐射'],['brightening at 18:17-18:20 UT, 0.08 mJy above the rest of the scan','18:17–18:20 UT 增亮，比同一扫描其他时段高 0.08 mJy'],['first scan higher on short baselines (not attributed to the source)','第一个扫描在短基线上偏高（不归到源上）'],['faint emission, no brightening','弱辐射，无增亮']];
 function zh(s){if(s==null)return s;s=String(s);ZH.forEach(([a,b])=>{s=s.split(a).join(b)});return s}
 
 /* ---------- small SVG chart helper (one scale per axis, ticks from the same scale) ---------- */
@@ -853,7 +853,7 @@ function buildBandCards(){
   const g=D.geo;const r=b=>Math.min(...g.sources[b].r_over_a).toFixed(2);
   const s10='2018 年 4 月 9 日两段平均 0.079 mJy（与 Barrett et al. 2020 一致）；2019 年 3 月 5 日两段平均 0.126 mJy，其中一段有 3 分钟增亮';
   const cards=[
-    ['--b09','0.9 GHz','ASKAP',[['来源',r('0.9')+' a，磁场 ≈0.32 kG，在吸积流接入点'],['观测','2019、2023 和 2026 年的圆偏振事件；对 39 次快照的盲搜只找到 2019 和 2026 年的事件'],['说明','2026 年 7 月的爆发从自转相位 0.52 开始，超过 10¹⁷ erg s⁻¹ Hz⁻¹']]],
+    ['--b09','0.9 GHz','ASKAP',[['来源',r('0.9')+' a，磁场 ≈0.32 kG，在吸积流接入点'],['观测','2019、2023 和 2026 年的圆偏振事件；对 39 次快照的盲搜只找到 2019 和 2026 年的事件'],['说明','2026 年 7 月的快照里，负 V 从自转相位 0.52 开始，光度超过 10¹⁷ erg s⁻¹ Hz⁻¹']]],
     ['--b3','2–4 GHz','VLA, VLASS',[['来源',r('4')+'–'+r('2')+' a，磁场 0.7–1.4 kG'],['观测','2025 年 3 月 18 日和 25 日的 VLA 跟踪观测；9 月 VLASS 的三次扫过'],['说明','主爆发：5 分钟，峰值 10 mJy，+67% → −70%，线偏振 <14%']]],
     ['--b10','10 GHz','VLA',[['来源',r('10')+' a，磁场 ≈3.6 kG'],['观测',s10],['说明','0.08–0.13 mJy 的弱辐射；2019 年 3 月 5 日有一次 3 分钟增亮']]],
     ['--bir','红外','NEOWISE, SPHEREx',[['成因','吸积柱的回旋辐射'],['观测','3–5 μm 流量随自转调制；9 月爆发几天后是长期中位值的 2.3 倍'],['用途','把极区磁场限制在 10–31 MG']]],
@@ -940,15 +940,15 @@ function buildRev(){
     el('line',{x1:c.X(r.beat-r.beat_err),x2:c.X(r.beat+r.beat_err),y1:Y,y2:Y,stroke:cc},c.svg);el('line',{x1:X,x2:X,y1:c.Y(r.spin-r.spin_err),y2:c.Y(r.spin+r.spin_err),stroke:cc},c.svg);
     const pt=el('circle',{cx:X,cy:Y,r:6,fill:r.band==='3'?cc:css('--panel'),stroke:cc,'stroke-width':2},c.svg);
     const t=el('text',{x:X+9,y:Y-8},c.svg);t.textContent=zh(r.name.replace('2025 ','').replace(' (0.9 GHz onset)',''));
-    pt.addEventListener('mousemove',e=>showTip(e,`<b>${r.name.replace('(0.9 GHz onset)','（0.9 GHz 爆发起始）')}</b><br>拍相位 ${r.beat.toFixed(2)} ± ${r.beat_err.toFixed(2)}<br>自转相位 ${r.spin.toFixed(3)} ± ${r.spin_err.toFixed(3)}`));pt.addEventListener('mouseleave',hideTip)});
+    pt.addEventListener('mousemove',e=>showTip(e,`<b>${r.name.replace('(0.9 GHz onset)','（0.9 GHz 负 V 起始）')}</b><br>拍相位 ${r.beat.toFixed(2)} ± ${r.beat_err.toFixed(2)}<br>自转相位 ${r.spin.toFixed(3)} ± ${r.spin_err.toFixed(3)}`));pt.addEventListener('mouseleave',hideTip)});
 }
 
 /* ---------- comparison ---------- */
 function buildLP(){
   const h=$('#chLP');h.innerHTML='';const c=chart(h,{W:560,H:330,m:{l:52,r:14,t:10,b:36},x:[0.4,600],y:[3e14,3e24],logx:true,logy:true,xt:[1,10,100],xf:v=>v+' min',yt:[1e15,1e17,1e19,1e21,1e23],yf:v=>'10'+String(Math.round(Math.log10(v))).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),xl:'周期（min）',yl:'峰值 L_ν（erg s⁻¹ Hz⁻¹）'});
-  const cat=o=>/IGR J19552/.test(o)?'ours':/AR Sco|J1912/.test(o)?'wdp':/AM Her|AR UMa|ST LMi|MR Ser|V1432|AE Aqr/.test(o)?'mcv':/dwarf|WISE/.test(o)?'md':'lpt';
+  const cat=o=>/IGR J19552/.test(o)?'ours':/AR Sco|J1912/.test(o)?'wdp':/AM Her|AR UMa|ST LMi|MR Ser|V1432|AE Aqr|V2400/.test(o)?'mcv':/dwarf|WISE/.test(o)?'md':'lpt';
   const cc={ours:'--ink',wdp:'--b10',mcv:'--b3',lpt:'--b09',md:'--muted'};
-  const lab={'ILT J1101+5521':['ILT J1101',8,4],'GLEAM-X J0704-37':['GLEAM-X J0704',8,4],'AR Sco':['AR Sco',8,4],'ASKAP J1745-5051 pulses (n=62)':['J1745−5051 的 62 个脉冲',-8,22,'end'],'AM Her 1982 flare':['AM Her 1982 年耀发',8,10],'IGR J19552+0044 2025 Mar 25 burst peak (10 s)':['IGR J19552+0044',-8,-8,'end'],'ASKAP/DART J1832-0911':['J1832−0911',8,4],'eRASSU J191213.9-441044 (J1912-4410)':['J1912−4410',8,4]};
+  const lab={'ILT J1101+5521':['ILT J1101',8,4],'GLEAM-X J0704-37':['GLEAM-X J0704',8,4],'AR Sco':['AR Sco',8,4],'ASKAP J1745-5051 pulses (n=62)':['J1745−5051 的 62 个脉冲',-8,22,'end'],'AM Her 1982 flare':['AM Her 1982 年耀发',8,10],'IGR J19552+0044 2025 Mar 25 burst peak (10 s)':['IGR J19552+0044',-8,-8,'end'],'ASKAP/DART J1832-0911':['J1832−0911',8,4],'eRASSU J191213.9-441044 (J1912-4410)':['J1912−4410',0,-9,'middle']};
   const rows=D.context.filter(r=>isFinite(r.P_min)&&r.P_min>0&&r.L>0&&!/stack|quiescent|SRSC/.test(r.object));
   rows.sort((a,b)=>(cat(a.object)==='ours')-(cat(b.object)==='ours'));
   rows.forEach(r=>{const k=cat(r.object);const X=c.X(r.P_min),Y=c.Y(r.L);
