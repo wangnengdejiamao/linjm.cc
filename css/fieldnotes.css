@@ -32,3 +32,17 @@
 .pub-filter button:focus-visible,#sample-tabs button:focus-visible{outline:2px solid #d48a4e;outline-offset:3px}
 @media(max-width:880px){.survey{grid-template-columns:minmax(0,1fr);gap:24px}.spotlights{gap:19px}.hub-hero .hub-lede{max-width:45ch}.hub-hero .field-intro{max-width:63ch}}
 @media(max-width:660px){.spotlights{grid-template-columns:1fr;gap:0;margin:0 0 20px}.spotlights a{border-bottom:0;gap:5px}.spotlights a:last-child{border-bottom:1px solid var(--line-strong)}.hub-hero .hub-name{font-size:clamp(2.55rem,11.5vw,4.2rem)}.hub-hero .hub-name .cn{white-space:nowrap}.hub-hero .hub-lede{font-size:1.34rem}.sample-summary{flex-wrap:wrap;gap:8px}.sample-summary span{max-width:none;width:100%;font-size:.9rem}#sample-tabs{gap:3px 10px}#sample-tabs button{font-size:.79rem}#sample-key{font-size:.82rem}.survey-chart figcaption{font-size:.82rem}.survey-chart{padding:15px}.pub-filter{gap:12px}.pub-filter button{font-size:.86rem}.hub-hero .hero-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.hub-hero .btn{min-width:0;width:auto;flex:1 1 auto;padding:11px 13px;font-size:.94rem}.hub-hero .hub-cosmos-panel{min-height:300px}}
+/* Keep the research links readable when the long figure labels meet the byline. */
+.research-nav .brand,.research-nav .nav-links a{white-space:nowrap}
+.research-nav .brand{flex-shrink:0}
+@media(min-width:1121px){.research-nav .nav-links{gap:clamp(12px,1.3vw,24px)}}
+@media(max-width:1120px){
+  .research-nav .nav-links{position:fixed;inset:100% 0 auto;max-height:calc(100dvh - 64px);overflow-y:auto;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:stretch;background:#f6f4ef;border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.25rem;transform:none;box-shadow:0 8px 12px #3320090d}
+  .research-nav .nav-links.open{display:grid}
+  .research-nav .nav-links a{padding:.72rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .research-nav .nav-links a::after{display:none}
+  .research-nav .nav-toggle{display:flex}
+  .research-nav .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .research-nav .nav-toggle.open span:nth-child(2){opacity:0}
+  .research-nav .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
