@@ -7,9 +7,9 @@
 <meta name="description" content="Jiamao Lin (林佳茂): astrophysicist and AI engineer — white dwarfs and compact binaries; AI for chemistry, business, astronomy and manufacturing.">
 <meta name="author" content="Jiamao Lin">
 <meta property="og:title" content="Jiamao Lin · 林佳茂 — Astrophysics × AI Agents">
-<meta property="og:description" content="Astrophysics across white dwarfs, star clusters and compact binaries; AI across astronomy LLMs, multimodal mobile GUI agents, knowledge graphs and auditable research agents.">
+<meta property="og:description" content="White dwarfs, compact binaries and AI agents. Explore survey results, interactive physics models and evidence behind automated decisions.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://linjm.cc">
+<meta property="og:url" content="https://www.linjm.cc/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23a85518'/><circle cx='62' cy='40' r='22' fill='%23140f08'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="css/styles.css?v=38">
 <link rel="stylesheet" href="css/cosmic-theme.css?v=38">
 <link rel="stylesheet" href="css/techviz.css?v=40">
+<link rel="stylesheet" href="css/fieldnotes.css?v=20261224">
+<script defer src="js/fieldnotes.js?v=20261224"></script>
 </head>
 <body class="hub-body">
 
@@ -48,22 +50,15 @@
     <div class="hub-hero-inner">
       <p class="eyebrow">Astrophysicist · AI / Agent Engineer</p>
       <h1 class="hub-name">Jiamao&nbsp;Lin<span class="cn">林佳茂</span></h1>
-      <p class="hub-lede">
-        My work spans <strong>two connected tracks</strong>. In astrophysics, I study white
-        dwarfs across <strong>star clusters, compact binaries and magnetic accretion systems</strong>
-        using wide-field surveys. In AI, I build locally fine-tuned astronomy LLMs and
-        auditable research agents, alongside <strong>multimodal mobile GUI agents at ZTE</strong>
-        and <strong>knowledge-graph and experiment-design agents</strong> with collaborators at
-        Peking University. I also develop <strong>evidence-grounded business knowledge graphs</strong>
-        and <strong>enterprise ontology and scheduling workbenches</strong>.
-      </p>
+      <p class="hub-lede">I study <strong>white dwarfs and compact binaries</strong>, and build <strong>AI agents</strong> that can show the evidence behind an answer.</p>
+      <p class="field-intro">A dip in starlight can have several explanations. I use survey data and spectra to test them. In software, I build tools that let people trace a result back to its source and decide what to check next.</p>
       <ul class="hub-id">
         <li><span class="k">Ph.D. candidate</span> Physics &amp; Astronomy · Sun Yat-sen University</li>
         <li><span class="k">ORCID</span><a href="https://orcid.org/0009-0008-9942-620X" target="_blank" rel="noopener">0009-0008-9942-620X</a></li>
       </ul>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="ai.html">Explore AI systems <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="research.html">Enter the observatory <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="ai.html">AI systems <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="research.html">Research &amp; figures <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="hub-cosmos-panel" aria-label="Animated map of Jiamao Lin's astronomy and AI work">
@@ -77,6 +72,12 @@
       </div>
     </div>
   </section>
+
+  <div class="spotlights" aria-label="Featured work">
+    <a href="research.html#survey"><span>01 &nbsp; / &nbsp; SURVEY</span><strong>How did 464 become 147?</strong><small>Explore the Gaia–ZTF sample ↗</small></a>
+    <a href="research.html#igr3d"><span>02 &nbsp; / &nbsp; INTERACTIVE MODEL</span><strong>Why did a radio burst flip?</strong><small>Rotate the 3D model ↗</small></a>
+    <a href="ai.html#business"><span>03 &nbsp; / &nbsp; AI AGENTS</span><strong>What if the source is silent?</strong><small>Follow a decision back to its evidence ↗</small></a>
+  </div>
 
   <!-- ============================ TWO DOORWAYS ============================ -->
   <section class="hub-doors" aria-label="Choose a track">
@@ -100,7 +101,7 @@
           <li>Time-domain surveys</li>
           <li>Cyclotron spectroscopy</li>
         </ul>
-        <span class="door-go">Enter the observatory <span class="arr">→</span></span>
+        <span class="door-go">Research &amp; figures <span class="arr">→</span></span>
       </div>
     </a>
 
@@ -148,8 +149,8 @@
   <section class="hub-glance">
     <ul class="hub-facts">
       <li><span class="num" data-count="8">8</span><span class="lab">B-param astronomy LLM, fine-tuned on one 12&nbsp;GB consumer GPU</span></li>
-      <li><span class="num" data-count="10">10</span><span class="lab">MG — 240&nbsp;MG white-dwarf fields measured</span></li>
-      <li><span class="num" data-count="6">6</span><span class="lab">first / co-author papers (A&amp;A, ApJ, ApJL, ApJS)</span></li>
+      <li><span class="num" data-count="147">147</span><span class="lab">short-period candidates in the Gaia–ZTF catalog</span></li>
+      <li><span class="num" data-count="7">7</span><span class="lab">selected physics papers, published or accepted</span></li>
       <li><span class="num" data-count="4">4</span><span class="lab">AI domains · chemistry, business, astronomy, manufacturing</span></li>
     </ul>
     <p class="hub-glance-note">
@@ -163,12 +164,8 @@
   <section id="cv" class="section hub-cv">
     <div class="results-head">
       <span class="feature-kicker">Publications &amp; experience</span>
-      <h2>Papers, and where I've built things</h2>
-      <p>First / corresponding author on <strong>5 papers</strong> across A&amp;A, ApJ, ApJL and ApJS,
-      an independent referee for <em>RAA</em>, two first-author AI manuscripts prepared for
-      <strong>IEEE TKDE (CCF-A)</strong> — and industry AI-engineering roles at
-      <strong>Haitong Anheng</strong>, <strong>ZTE</strong>, Peking University and Blue&nbsp;Moon.
-      Live demos and slides: <a href="https://work.linjm.cc/" target="_blank" rel="noopener">work.linjm.cc</a>.</p>
+      <h2>Selected papers and experience</h2>
+      <p>Seven physics papers are published or accepted. Two AI manuscripts are listed separately as work in progress. Explore the <a href="research.html#survey">survey data</a> or visit my <a href="https://work.linjm.cc/" target="_blank" rel="noopener noreferrer">project portfolio ↗</a>.</p>
     </div>
 
     <div class="cv-two">
@@ -178,17 +175,25 @@
           <li class="rp">
             <span class="rp-year">2026</span>
             <div class="rp-body">
-              <span class="pub-role role-first">First author · AI</span>
-              <h4>RefSel: Risk-Controlled Foreign-Key Discovery with Bounded Language-Model Evidence</h4>
-              <p class="rp-venue"><strong>J. Lin</strong>, W. Sun* · <em>IEEE TKDE (CCF-A) · manuscript in preparation for submission</em> · <a href="papers.html#refsel">details →</a></p>
+              <span class="pub-role role-first">First author · Astronomy</span>
+              <h4>A Systematic Gaia–ZTF Search for Short-period Blue Compact-binary Candidates</h4>
+              <p class="rp-venue"><strong>J. Lin</strong> et al. · <a href="https://doi.org/10.3847/1538-4357/ae9d7d" target="_blank" rel="noopener noreferrer">ApJ 1010, 121 (2026) ↗</a> · <a href="research.html#survey">Interactive catalog →</a></p>
             </div>
           </li>
           <li class="rp">
             <span class="rp-year">2026</span>
             <div class="rp-body">
-              <span class="pub-role role-first">First author · AI</span>
+              <span class="pub-role role-first">First author · AI manuscript</span>
+              <h4>RefSel: Risk-Controlled Foreign-Key Discovery with Bounded Language-Model Evidence</h4>
+              <p class="rp-venue"><strong>J. Lin</strong>, W. Sun* · <em>Manuscript in preparation</em> · <a href="papers.html#refsel">details →</a></p>
+            </div>
+          </li>
+          <li class="rp">
+            <span class="rp-year">2026</span>
+            <div class="rp-body">
+              <span class="pub-role role-first">First author · AI manuscript</span>
               <h4>What Matters in LLM-Based Ontology Learning from Relational Databases? A Pre-Registered Study</h4>
-              <p class="rp-venue"><strong>J. Lin</strong>, W. Sun* · <em>IEEE TKDE (CCF-A) · manuscript in preparation for submission</em> · <a href="papers.html#burr">details →</a></p>
+              <p class="rp-venue"><strong>J. Lin</strong>, W. Sun* · <em>Manuscript in preparation</em> · <a href="papers.html#burr">details →</a></p>
             </div>
           </li>
           <li class="rp">
@@ -196,23 +201,31 @@
             <div class="rp-body">
               <span class="pub-role role-first">First &amp; corresponding</span>
               <h4>A Candidate Low-Mass Disk-Eclipsing Binary in the ~316&nbsp;Myr Open Cluster UPK&nbsp;13</h4>
-              <p class="rp-venue"><strong>J. Lin</strong> et al. · <em>The Astrophysical Journal</em> (accepted)</p>
+              <p class="rp-venue"><strong>J. Lin</strong> et al. · <a href="https://doi.org/10.3847/1538-4357/ae7a3e" target="_blank" rel="noopener noreferrer">ApJ 1006, 16 (2026) ↗</a></p>
             </div>
           </li>
           <li class="rp">
             <span class="rp-year">2026</span>
             <div class="rp-body">
               <span class="pub-role role-first">First &amp; corresponding</span>
-              <h4>Constraining Magnetic Fields of Polars through Automated Cyclotron Spectral Fitting</h4>
-              <p class="rp-venue"><strong>J. Lin</strong>, W. Guo, Y. Sun, C. Li, W. Hou · <em>The Astrophysical Journal</em> (under review)</p>
+              <h4>Magnetic-field constraints for four magnetic cataclysmic variables from simultaneous continuum and cyclotron modeling</h4>
+              <p class="rp-venue"><strong>J. Lin</strong>, W. Guo, Y. Sun, C. Li, W. Hou · <a href="https://arxiv.org/abs/2610.24330" target="_blank" rel="noopener noreferrer">A&amp;A · accepted · arXiv 2610.24330 ↗</a></p>
+            </div>
+          </li>
+          <li class="rp">
+            <span class="rp-year">2026</span>
+            <div class="rp-body">
+              <span class="pub-role role-co">Co-author</span>
+              <h4>Spectroscopic Identification and Population Properties of Cataclysmic Variables from DESI&nbsp;DR1</h4>
+              <p class="rp-venue">W. Hou, <strong>J. Lin</strong>, et al. · <a href="https://doi.org/10.3847/1538-4365/ae2024" target="_blank" rel="noopener noreferrer">ApJS 282, 26 (2026) ↗</a></p>
             </div>
           </li>
           <li class="rp">
             <span class="rp-year">2025</span>
             <div class="rp-body">
               <span class="pub-role role-first">First &amp; corresponding</span>
-              <h4>Discovery of ZTF&nbsp;J0112+5827: an 80.9-minute polar with strong cyclotron features</h4>
-              <p class="rp-venue"><strong>J. Lin</strong> et al. · <em>Astronomy &amp; Astrophysics</em> (accepted)</p>
+              <h4>Discovery and characterization of ZTF&nbsp;J0112+5827: an 80.9-minute polar with strong cyclotron features</h4>
+              <p class="rp-venue"><strong>J. Lin</strong> et al. · <a href="https://doi.org/10.1051/0004-6361/202452177" target="_blank" rel="noopener noreferrer">A&amp;A 694, A112 (2025) ↗</a></p>
             </div>
           </li>
           <li class="rp">
@@ -220,15 +233,7 @@
             <div class="rp-body">
               <span class="pub-role role-co">Co-author</span>
               <h4>A magnetic white dwarf formed through a binary merger within 35&nbsp;million years</h4>
-              <p class="rp-venue">H. Yan, <strong>J. Lin</strong>, et al. · <em>The Astrophysical Journal Letters</em> (accepted)</p>
-            </div>
-          </li>
-          <li class="rp">
-            <span class="rp-year">2025</span>
-            <div class="rp-body">
-              <span class="pub-role role-co">Co-author</span>
-              <h4>Spectroscopic Identification of Cataclysmic Variables from DESI&nbsp;DR1</h4>
-              <p class="rp-venue">W. Hou, <strong>J. Lin</strong>, et al. · <em>The Astrophysical Journal Supplement Series</em> (accepted)</p>
+              <p class="rp-venue">H. Yan, <strong>J. Lin</strong>, et al. · <a href="https://doi.org/10.3847/2041-8213/adfec2" target="_blank" rel="noopener noreferrer">ApJL 991, L7 (2025) ↗</a></p>
             </div>
           </li>
           <li class="rp">
@@ -252,7 +257,7 @@
             <h4>Enterprise ontology platform — Haitong&nbsp;Anheng (SAP Gold Partner) <span class="tl-tag">AI algorithm engineer</span></h4>
             <p>Compiles requirement documents and ERP tables into an evidence-backed ontology (11 build stages,
             12 algorithms; models only propose, consultants sign), which then drives one-click APS deployment,
-            store rostering and replenishment, and SAP blueprint derivation. 6,801 automated tests.
+            store rostering and replenishment, and SAP blueprint derivation.
             <a href="https://work.linjm.cc/onto.html" target="_blank" rel="noopener">Flowcharts &amp; demo →</a></p>
           </div>
           <div class="tl-item tl-ai">
@@ -265,21 +270,21 @@
           <div class="tl-item tl-ai">
             <span class="tl-date">2026 — present</span>
             <h4>Mobile GUI Agent — ZTE&nbsp;Corporation <span class="tl-tag">AI engineer</span></h4>
-            <p>A phone-side GUI agent: a Planner (4B multimodal, reads screen + installed apps) and a
-            self-trained 32B Worker that grounds each step into taps — a true agent-to-agent (A2A) system
+            <p>A phone-side GUI agent pairs a Planner (4B multimodal, reads screen + installed apps) with a
+            self-trained 32B Worker that translates each step into taps
             on the OpenClaw framework.</p>
           </div>
           <div class="tl-item tl-ai">
             <span class="tl-date">2025.10 — present</span>
             <h4>Astro&nbsp;Agent — astronomy research agent <span class="tl-tag">open source</span></h4>
-            <p>Solo build: a LangGraph pipeline with filesystem-as-memory, dual-track RAG, a typed
+            <p>I built a LangGraph pipeline with filesystem-as-memory, dual-track RAG, a typed
             knowledge graph and a self-evolving toolbox. Helped produce a published paper.</p>
           </div>
           <div class="tl-item tl-ai">
             <span class="tl-date">2026.04 — 2026.05</span>
             <h4>AI Application Engineer — Blue&nbsp;Moon (蓝月亮)</h4>
             <p>A "deterministic engine + LLM agent" hybrid for large-scale advertising-creative analysis,
-            pushing quantitative logic into a trusted backend to kill hallucination. Cut monthly review effort 95%+.</p>
+            pushing quantitative logic into a trusted backend to reduce unsupported numerical claims.</p>
           </div>
           <div class="tl-item tl-ai">
             <span class="tl-date">2026.02 — 2026.04</span>

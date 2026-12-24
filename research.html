@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="css/binary-evolution.css?v=20260914">
 <link rel="stylesheet" href="css/binary-evolution-map.css?v=20260914">
 <link rel="stylesheet" href="css/superradiance.css?v=20261001d">
+<link rel="stylesheet" href="css/fieldnotes.css?v=20261224">
+<script defer src="js/fieldnotes.js?v=20261224"></script>
 </head>
 <body>
 
@@ -62,13 +64,9 @@
         onto the spectrum.
       </p>
       <p class="hero-sub">
-        Explore five interactive figures: Roche geometry and accretion streams,
-        cyclotron spectra, disk eclipses, binary evolution on a cluster clock, and black-hole superradiance.
-        Each figure connects the visual model to its physical assumptions,
-        with observed constraints and schematic stages identified alongside it.
-      </p>
+        Explore how I select candidates from survey data, model magnetic accretion and test binary evolution against a cluster’s age. The interactive figures distinguish measured quantities from assumptions.</p>
       <div class="hero-links">
-        <a class="btn btn-primary" href="#cyclotron">Open the figures <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#survey">Explore the catalog <span aria-hidden="true">→</span></a>
         <a class="btn" href="#publications">Publications</a>
         <a class="btn" href="ai.html">AI&nbsp;/&nbsp;Agents&nbsp;<span aria-hidden="true">→</span></a>
       </div>
@@ -78,10 +76,10 @@
         <li><span class="k">GitHub</span><a href="https://github.com/wangnengdejiamao" target="_blank" rel="noopener" id="ghLink">wangnengdejiamao</a></li>
       </ul>
       <ul class="hero-facts">
-        <li><span class="num" data-count="10">10</span><span class="lab">MG — 240&nbsp;MG fields measured</span></li>
+        <li><span class="num" data-count="147">147</span><span class="lab">Gaia–ZTF candidates</span></li>
         <li><span class="num" data-count="4">4</span><span class="lab">DESI/LAMOST polars modelled</span></li>
-        <li><span class="num" data-count="6">6</span><span class="lab">first / co-author papers</span></li>
-        <li><span class="num" data-count="10">10</span><span class="lab">⁸ ZTF light curves searched</span></li>
+        <li><span class="num" data-count="7">7</span><span class="lab">selected physics papers, published or accepted</span></li>
+        <li><span class="num" data-count="111">111</span><span class="lab">candidates without a prior compact-binary classification</span></li>
       </ul>
     </div>
     <div class="hero-figure">
@@ -96,6 +94,27 @@
   </section>
 
   <!-- ========================== RESEARCH ========================== -->
+  <section id="survey" class="section survey" aria-labelledby="survey-title">
+  <div class="survey-text">
+    <span class="feature-kicker">SURVEY NOTE &nbsp; / &nbsp; GAIA × ZTF</span>
+    <h2 id="survey-title">From 464 signals to 147 candidates</h2>
+    <p>Gaia’s colors and distances narrowed the search to about 280,000 targets with ZTF light curves. A neural network ranked the shapes of the repeating signals. We took 464 targets forward and checked their periods again.</p>
+    <p>For each target, we aligned the measurements across many cycles. A consistent pattern survived in 147 cases. An isolated white dwarf with a patchy surface can also produce a repeating signal, so the catalog lists <strong>candidates</strong>.</p>
+    <div class="survey-links"><a href="https://doi.org/10.3847/1538-4357/ae9d7d" target="_blank" rel="noopener noreferrer">Read the paper ↗</a><a href="https://doi.org/10.3847/1538-4357/ae9d7d/data1" target="_blank" rel="noopener noreferrer">Catalog table ↗</a></div>
+  </div>
+  <figure class="survey-chart">
+    <div id="sample-tabs" role="group" aria-label="How to group the survey sample" hidden>
+      <button type="button" aria-pressed="true">Period check</button>
+      <button type="button" aria-pressed="false">Prior classifications</button>
+      <button type="button" aria-pressed="false">Stellar colors</button>
+    </div>
+    <div class="sample-summary" aria-live="polite"><strong id="sample-n">147 / 464</strong><span id="sample-label">retained a coherent signal</span></div>
+    <svg id="survey-dots" viewBox="0 0 580 320" role="img" aria-label="147 of the 464 ranked targets retained a coherent short period" hidden></svg>
+    <div id="sample-key"></div>
+    <figcaption id="sample-caption">The adopted periods range from 10.34 to 106.46 minutes. Each dot counts one target. Positions show counts only. Source figures 1 and table 2 in the linked paper.</figcaption>
+  </figure>
+</section>
+
   <section id="research" class="section">
     <div class="section-head">
       <h2>What I work on</h2>
@@ -769,16 +788,27 @@
   <section id="publications" class="section">
     <div class="section-head">
       <h2>Publications</h2>
-      <p>Selected work, newest first. AI manuscripts are summarised on the <a href="papers.html">AI papers page</a>.</p>
+      <p>Published and accepted physics papers appear alongside clearly marked AI manuscripts. For the latter, see the <a href="papers.html">AI papers page</a>.</p>
     </div>
     <ol class="pub-list">
+      <li class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <span class="pub-role role-first">First author</span>
+          <h3>A Systematic Gaia–ZTF Search for Short-period Blue Compact-binary Candidates</h3>
+          <p class="pub-authors"><strong>J. Lin</strong> et al.</p>
+          <p class="pub-venue"><a href="https://doi.org/10.3847/1538-4357/ae9d7d" target="_blank" rel="noopener noreferrer">ApJ 1010, 121 (2026) ↗</a></p>
+          <p class="pub-abs">Of 464 targets ranked by light-curve morphology, 147 retained a coherent short period. Photometry alone leaves several possible interpretations for some sources, including rotating single white dwarfs.</p>
+          <a class="pub-jump" href="#survey">Explore the sample →</a>
+        </div>
+      </li>
       <li class="pub">
         <div class="pub-year">2026</div>
         <div class="pub-body">
           <span class="pub-role role-first">First author · AI / data management</span>
           <h3>RefSel: Risk-Controlled Foreign-Key Discovery with Bounded Language-Model Evidence</h3>
           <p class="pub-authors"><strong>J. Lin</strong>, W. Sun* (* corresponding, Nanyang Technological University)</p>
-          <p class="pub-venue">IEEE TKDE (CCF-A) · manuscript in preparation for submission</p>
+          <p class="pub-venue">Manuscript in preparation</p>
           <p class="pub-abs">Undeclared foreign keys are hard to recover from value inclusion alone. RefSel scores candidates with a
           chance model, decodes a whole database jointly with an exact solver and calibrates a retention threshold for a
           target false-discovery level; language-model evidence enters only as a bounded prior and a veto.</p>
@@ -792,7 +822,7 @@
           <span class="pub-role role-first">First author · AI / data management</span>
           <h3>What Matters in LLM-Based Ontology Learning from Relational Databases? A Pre-Registered Study</h3>
           <p class="pub-authors"><strong>J. Lin</strong>, W. Sun*</p>
-          <p class="pub-venue">IEEE TKDE (CCF-A) · manuscript in preparation for submission</p>
+          <p class="pub-venue">Manuscript in preparation</p>
           <p class="pub-abs">Across 25 configurations, model choice matters little on held-out databases (0.59–0.64 F1), per-table
           prompting brings no systematic gain at about eleven times the tokens, and profiling rules come within 0.03 of the
           best language-model configuration.</p>
@@ -806,7 +836,7 @@
           <span class="pub-role role-first">First &amp; corresponding author</span>
           <h3>A Candidate Low-Mass Disk-Eclipsing Binary in the ~316&nbsp;Myr Open Cluster UPK&nbsp;13</h3>
           <p class="pub-authors"><strong>J. Lin</strong> et al.</p>
-          <p class="pub-venue">The Astrophysical Journal (accepted) · partly assisted by Astro&nbsp;Agent</p>
+          <p class="pub-venue"><a href="https://doi.org/10.3847/1538-4357/ae7a3e" target="_blank" rel="noopener noreferrer">ApJ 1006, 16 (2026) ↗</a></p>
           <p class="pub-abs">UPK&nbsp;13-c2 shows a flat-bottomed 36.71-day eclipse with a near-achromatic
           ~40% decrement from the optical through W1 and a mid-IR excess. A slow 2.5-day ingress
           rules out a white-dwarf occulter, favouring a late-K/early-M binary behind a misaligned
@@ -819,15 +849,25 @@
         <div class="pub-year">2026</div>
         <div class="pub-body">
           <span class="pub-role role-first">First &amp; corresponding author</span>
-          <h3>Constraining Magnetic Fields of Polars through Automated Cyclotron Spectral Fitting</h3>
+          <h3>Magnetic-field constraints for four magnetic cataclysmic variables from simultaneous continuum and cyclotron modeling</h3>
           <p class="pub-authors"><strong>J. Lin</strong>, W. Guo, Y. Sun, C. Li, W. Hou</p>
-          <p class="pub-venue">The Astrophysical Journal (under review)</p>
-          <p class="pub-abs">Simultaneous continuum + cyclotron fitting of DESI/LAMOST polar
-          candidates yields a robust 56.8&nbsp;MG field for J0005+2941 — a rare eclipsing-polar
-          candidate below the period gap — and reports explicit harmonic-branch constraints rather
-          than hiding the ambiguous cases.</p>
+          <p class="pub-venue"><a href="https://arxiv.org/abs/2610.24330" target="_blank" rel="noopener noreferrer">A&amp;A · accepted · arXiv 2610.24330 ↗</a></p>
+          <p class="pub-abs">The fit constrains the field of J0005+2941 to 56.8 ± 1.5&nbsp;MG. For J0022+1340, two choices of harmonic numbers fit comparably well. We report both field strengths and the assumptions behind them.</p>
           <div class="pub-tags"><span>polars</span><span>cyclotron</span><span>white dwarfs</span><span>automated fitting</span></div>
           <a class="pub-jump" href="#spectrum">See Fig. 2 →</a>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <span class="pub-role role-co">Co-author</span>
+          <h3>Spectroscopic Identification and Population Properties of Cataclysmic Variables
+          from DESI DR1</h3>
+          <p class="pub-authors">W. Hou, <strong>J. Lin</strong>, et al.</p>
+          <p class="pub-venue"><a href="https://doi.org/10.3847/1538-4365/ae2024" target="_blank" rel="noopener noreferrer">ApJS 282, 26 (2026) ↗</a></p>
+          <p class="pub-abs">A spectroscopically identified DESI DR1 sample of cataclysmic variables and
+          their population properties.</p>
+          <div class="pub-tags"><span>cataclysmic variables</span><span>DESI</span><span>spectroscopy</span></div>
         </div>
       </li>
       <li class="pub">
@@ -837,7 +877,7 @@
           <h3>Discovery and characterization of ZTF&nbsp;J0112+5827: an 80.9-minute polar with
           strong cyclotron features</h3>
           <p class="pub-authors"><strong>J. Lin</strong> et al.</p>
-          <p class="pub-venue">Astronomy &amp; Astrophysics (accepted)</p>
+          <p class="pub-venue"><a href="https://doi.org/10.1051/0004-6361/202452177" target="_blank" rel="noopener noreferrer">A&amp;A 694, A112 (2025) ↗</a></p>
           <p class="pub-abs">ROSAT X-rays, ZTF&nbsp;gri photometry, and Palomar&nbsp;200-inch time-resolved
           spectroscopy with Doppler tomography confirm ZTF&nbsp;J0112+5827 as a polar: an 80.9-min
           magnetic CV showing accretion streams (no disk) and a white-dwarf field of 38.7&nbsp;MG
@@ -852,23 +892,10 @@
           <span class="pub-role role-co">Co-author</span>
           <h3>A magnetic white dwarf formed through a binary merger within 35 million years</h3>
           <p class="pub-authors">H. Yan, <strong>J. Lin</strong>, et al.</p>
-          <p class="pub-venue">The Astrophysical Journal Letters (accepted)</p>
+          <p class="pub-venue"><a href="https://doi.org/10.3847/2041-8213/adfec2" target="_blank" rel="noopener noreferrer">ApJL 991, L7 (2025) ↗</a></p>
           <p class="pub-abs">A young, strongly magnetic white dwarf whose field and rotation point to a
           recent double-degenerate merger origin.</p>
           <div class="pub-tags"><span>magnetic white dwarf</span><span>binary merger</span></div>
-        </div>
-      </li>
-      <li class="pub">
-        <div class="pub-year">2025</div>
-        <div class="pub-body">
-          <span class="pub-role role-co">Co-author</span>
-          <h3>Spectroscopic Identification and Population Properties of Cataclysmic Variables
-          from DESI DR1</h3>
-          <p class="pub-authors">W. Hou, <strong>J. Lin</strong>, et al.</p>
-          <p class="pub-venue">The Astrophysical Journal Supplement Series (accepted)</p>
-          <p class="pub-abs">A spectroscopically identified DESI DR1 sample of cataclysmic variables and
-          their population properties.</p>
-          <div class="pub-tags"><span>cataclysmic variables</span><span>DESI</span><span>spectroscopy</span></div>
         </div>
       </li>
       <li class="pub">
