@@ -5,11 +5,13 @@
   "documents": [
     {
       "file": "refsel-manuscript.pdf",
+      "posted": false,
       "source_filename": "01b_RefSel_正文_12页无备注纯净版.pdf",
       "sha256": "843bc224d4f3a15fd58e9a27622426639d62825868cc17049feff8dbf42a4254"
     },
     {
       "file": "refsel-appendix.pdf",
+      "posted": false,
       "source_filename": "02_RefSel_在线附录_GitHub.pdf",
       "sha256": "4f17f1777af0a02dbb83cc62153e14125c65ee7372799b09a0c32d2fea6b9aca"
     },

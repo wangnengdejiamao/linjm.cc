@@ -21,8 +21,8 @@ still available.
 `assets/papers/2026-10/results.json` contains the displayed chart values and
 source references; keep it in sync with the embedded `paper-results-data` JSON
 when updating results. `sources.json` records PDF and original-figure hashes.
-The four PDFs are unchanged working manuscripts; the RefSel PDF still contains
-an editorial placeholder in the first-author affiliation. This page update
+The RefSel manuscript and appendix PDFs were withdrawn on 29 Dec 2026 after
+submission; the two ontology-learning PDFs are unchanged working manuscripts. This page update
 does not rerun or resume any research experiment.
 
 Validation: local links and PDF checksums; the paired table's 144 component
